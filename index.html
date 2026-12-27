@@ -6,47 +6,52 @@
 <title>Aethermark: The Sundered Spire — 2D RTwP Party CRPG</title>
 <style>
   :root {
-    --bg: #151210;
-    --panel: #211c17;
-    --panel2: #2b241d;
-    --edge: #574835;
-    --edge-hi: #b8965c;
-    --ink: #efe4ce;
-    --muted: #b3a286;
-    --gold: #e0b354;
-    --hp: #c94040;
-    --mp: #4182c4;
-    --st: #c98d28;
-    --ok: #5ab86e;
-    --warn: #e09f3e;
-    --bad: #e05252;
-    --magic: #7fa6ff;
+    --bg: #120f0c;
+    --panel: #1f1914;
+    --panel2: #2a221b;
+    --edge: #5a4935;
+    --edge-hi: #c9a462;
+    --ink: #f2e8d4;
+    --muted: #b5a385;
+    --gold: #e4b857;
+    --hp: #cf4242;
+    --mp: #4589cf;
+    --st: #cf922a;
+    --ok: #5bc271;
+    --warn: #e6a340;
+    --bad: #e65555;
+    --magic: #84adff;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; background: var(--bg); color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 13px; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
   .sans { font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
   button, select, input, textarea { font-family: inherit; color: var(--ink); }
-  button { cursor: pointer; background: var(--panel2); border: 1px solid var(--edge); border-radius: 5px; padding: 4px 8px; transition: background .12s, border-color .12s; }
-  button:hover:not(:disabled) { background: #382f25; border-color: var(--edge-hi); }
+  button { cursor: pointer; background: linear-gradient(180deg, #322920 0%, #241d17 100%); border: 1px solid var(--edge); border-radius: 5px; padding: 4px 8px; transition: background .12s, border-color .12s, transform .06s; }
+  button:hover:not(:disabled) { background: linear-gradient(180deg, #403428 0%, #2e251c 100%); border-color: var(--edge-hi); }
+  button:active:not(:disabled) { transform: translateY(1px); }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
-  button.primary { background: #7a5824; border-color: var(--gold); color: #fff7e6; font-weight: 700; }
-  button.primary:hover:not(:disabled) { background: #946b2c; }
-  button.good { background: #2d6338; border-color: var(--ok); color: #eefcf1; font-weight: 700; }
-  button.danger { background: #6b2424; border-color: var(--bad); color: #ffeaea; }
-  button.active { background: #4a3a22; border-color: var(--gold); color: #ffe8a6; }
-  input, select, textarea { background: #17130f; border: 1px solid var(--edge); border-radius: 4px; padding: 5px 7px; font-size: 12px; }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+  button.primary { background: linear-gradient(180deg, #8e6628 0%, #6b4b1c 100%); border-color: var(--gold); color: #fff8e8; font-weight: 700; }
+  button.primary:hover:not(:disabled) { background: linear-gradient(180deg, #a67830 0%, #7f5a22 100%); }
+  button.good { background: linear-gradient(180deg, #357542 0%, #25542e 100%); border-color: var(--ok); color: #eefcf1; font-weight: 700; }
+  button.danger { background: linear-gradient(180deg, #7d2a2a 0%, #5c1e1e 100%); border-color: var(--bad); color: #ffeaea; }
+  button.active { background: linear-gradient(180deg, #544125 0%, #3d2f1b 100%); border-color: var(--gold); color: #ffeaa8; }
+  input, select, textarea { background: #15110e; border: 1px solid var(--edge); border-radius: 4px; padding: 5px 7px; font-size: 12px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 1px rgba(228,184,87,0.3); }
   .hidden { display: none !important; }
   .scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
   .scroll::-webkit-scrollbar { width: 6px; height: 6px; }
   .scroll::-webkit-scrollbar-thumb { background: var(--edge); border-radius: 3px; }
   #app { display: flex; flex-direction: column; width: 100%; height: 100vh; overflow: hidden; }
+  body.theater #leftnav { width: 48px; }
+  body.theater #leftnav button span.lbl { display: none; }
+  body.theater #bottombar.log-collapsed #log-pane { display: none; }
+  body.theater #bottombar { padding: 4px 6px; }
 
   /* TOP BAR */
-  #topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 10px; background: var(--panel); border-bottom: 2px solid var(--edge); flex-wrap: wrap; font-size: 12px; z-index: 20; }
-  .tb-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .pill { padding: 2px 7px; border-radius: 4px; border: 1px solid var(--edge); background: #17130f; font-size: 11px; }
+  #topbar { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 10px; background: linear-gradient(180deg, #272019 0%, #1b1611 100%); border-bottom: 2px solid var(--edge); flex-wrap: wrap; font-size: 12px; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,0.45); }
+  .tb-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pill { padding: 2px 7px; border-radius: 4px; border: 1px solid var(--edge); background: #14100d; font-size: 11px; }
   .pill.paused { border-color: var(--gold); color: var(--gold); font-weight: 700; }
   .pill.live { border-color: var(--ok); color: var(--ok); font-weight: 700; }
   .badge-pulse { border-color: var(--ok); background: #1f4226; color: #9cf5b0; font-weight: 700; animation: pGlow 1.8s infinite; }
@@ -54,50 +59,70 @@
 
   /* MIDDLE CRPG FRAME */
   #mid { flex: 1; min-height: 0; display: flex; overflow: hidden; }
-  #leftnav { width: 74px; flex-shrink: 0; background: var(--panel); border-right: 2px solid var(--edge); display: flex; flex-direction: column; gap: 4px; padding: 6px 5px; overflow-y: auto; }
-  #leftnav button { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 3px; font-size: 10px; font-weight: 600; }
-  #leftnav button span.ic { font-size: 15px; line-height: 1; }
-  #viewport { flex: 1; min-width: 0; position: relative; background: #0f0d0b; overflow: hidden; }
+  #leftnav { width: 66px; flex-shrink: 0; background: linear-gradient(180deg, #221c16 0%, #18130f 100%); border-right: 2px solid var(--edge); display: flex; flex-direction: column; gap: 4px; padding: 6px 4px; overflow-y: auto; }
+  #leftnav .nav-sep { height: 1px; background: var(--edge); opacity: 0.6; margin: 2px 4px; }
+  #leftnav button { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 2px; font-size: 10px; font-weight: 600; }
+  #leftnav button span.ic { font-size: 14px; line-height: 1; }
+  #viewport { flex: 1; min-width: 0; position: relative; background: #0c0a08; overflow: hidden; }
   #game-canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
-  #toast-box { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 30; display: flex; flex-direction: column; gap: 4px; pointer-events: none; align-items: center; }
-  .toast { background: rgba(25,20,16,0.95); border: 1px solid var(--gold); color: var(--ink); padding: 4px 12px; border-radius: 5px; font-size: 12px; box-shadow: 0 4px 12px rgba(0,0,0,.5); text-align: center; }
-  #hover-card { position: absolute; bottom: 8px; left: 8px; z-index: 15; pointer-events: none; background: rgba(22,18,14,0.94); border: 1px solid var(--edge-hi); border-radius: 5px; padding: 5px 8px; font-size: 11px; max-width: 240px; }
-  #zone-banner { position: absolute; top: 10px; left: 10px; z-index: 12; pointer-events: none; background: rgba(20,16,13,0.75); border: 1px solid var(--edge); padding: 3px 8px; border-radius: 4px; font-size: 11px; }
-  #pause-veil { position: absolute; inset: 0; pointer-events: none; border: 3px solid rgba(224,179,84,0.55); box-shadow: inset 0 0 45px rgba(224,179,84,0.14); z-index: 10; }
-  #pause-tag { position: absolute; top: 10px; right: 10px; pointer-events: none; background: rgba(35,26,14,0.9); border: 1px solid var(--gold); color: var(--gold); font-weight: 700; padding: 3px 10px; border-radius: 4px; font-size: 11px; letter-spacing: 0.08em; z-index: 14; }
+  #toast-box { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 30; display: flex; flex-direction: column; gap: 4px; pointer-events: none; align-items: center; }
+  .toast { background: rgba(24,19,15,0.95); border: 1px solid var(--gold); color: var(--ink); padding: 4px 12px; border-radius: 5px; font-size: 12px; box-shadow: 0 4px 12px rgba(0,0,0,.55); text-align: center; }
+  #hover-card { position: absolute; bottom: 8px; left: 8px; z-index: 15; pointer-events: none; background: rgba(20,16,12,0.94); border: 1px solid var(--edge-hi); border-radius: 6px; padding: 6px 9px; font-size: 11px; max-width: 260px; box-shadow: 0 4px 14px rgba(0,0,0,0.5); }
+  #zone-banner { position: absolute; top: 8px; left: 8px; z-index: 12; pointer-events: none; background: rgba(18,14,11,0.78); border: 1px solid var(--edge); padding: 3px 8px; border-radius: 4px; font-size: 11px; color: #e8dcc4; }
+  #pause-veil { position: absolute; inset: 0; pointer-events: none; border: 3px solid rgba(228,184,87,0.55); box-shadow: inset 0 0 55px rgba(228,184,87,0.14); z-index: 10; }
+  #pause-tag { position: absolute; top: 8px; right: 8px; pointer-events: none; background: rgba(35,26,14,0.92); border: 1px solid var(--gold); color: var(--gold); font-weight: 700; padding: 3px 10px; border-radius: 4px; font-size: 11px; letter-spacing: 0.06em; z-index: 14; }
 
-  /* RIGHT PARTY PORTRAIT RAIL */
-  #party-rail { width: 152px; flex-shrink: 0; background: var(--panel); border-left: 2px solid var(--edge); padding: 6px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
-  .pc-card { display: flex; gap: 6px; align-items: center; padding: 5px; background: var(--panel2); border: 2px solid var(--edge); border-radius: 6px; cursor: pointer; position: relative; }
-  .pc-card.sel { border-color: var(--gold); background: #3b3021; }
+  /* RIGHT PARTY PORTRAIT RAIL + MINIMAP */
+  #party-rail-wrap { width: 168px; flex-shrink: 0; background: linear-gradient(180deg, #221c16 0%, #18130f 100%); border-left: 2px solid var(--edge); display: flex; flex-direction: column; overflow: hidden; }
+  .rail-head { padding: 4px 8px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--edge); background: #191410; display: flex; justify-content: space-between; align-items: center; }
+  #party-rail { flex: 1; min-height: 0; padding: 6px; display: flex; flex-direction: column; gap: 5px; overflow-y: auto; }
+  .pc-card { display: flex; gap: 6px; align-items: center; padding: 5px; background: var(--panel2); border: 2px solid var(--edge); border-radius: 6px; cursor: pointer; position: relative; transition: border-color .12s, background .12s; }
+  .pc-card:hover { border-color: var(--edge-hi); }
+  .pc-card.sel { border-color: var(--gold); background: linear-gradient(180deg, #423523 0%, #302619 100%); box-shadow: 0 0 0 1px rgba(228,184,87,0.28); }
   .pc-card.dead { opacity: 0.42; filter: grayscale(0.8); }
-  .pc-card canvas { width: 40px; height: 40px; background: #14110e; border: 1px solid var(--edge); border-radius: 4px; flex-shrink: 0; }
+  .pc-card canvas { width: 38px; height: 38px; background: #14110e; border: 1px solid var(--edge); border-radius: 4px; flex-shrink: 0; }
   .pc-info { flex: 1; min-width: 0; }
+  .pc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 3px; }
   .pc-name { font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pc-hpnum { font-size: 9px; color: #f0baba; flex-shrink: 0; }
   .pc-role { font-size: 9px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bar { height: 5px; background: #120e0b; border-radius: 2px; overflow: hidden; margin-top: 2px; border: 1px solid #3c3226; }
-  .bar > i { display: block; height: 100%; }
+  .pc-tags { display: flex; gap: 2px; flex-wrap: wrap; margin-top: 2px; }
+  .mini-pip { font-size: 8px; padding: 0 3px; border-radius: 2px; background: #14100d; border: 1px solid var(--edge); color: #dce8ff; font-weight: 700; }
+  .mini-pip.bad { border-color: var(--bad); color: #ff9c9c; }
+  .mini-pip.ok { border-color: var(--ok); color: #9cf5b0; }
+  .bar { height: 4px; background: #120e0b; border-radius: 2px; overflow: hidden; margin-top: 2px; border: 1px solid #3c3226; }
+  .bar > i { display: block; height: 100%; transition: width .15s; }
+  #minimap-box { flex-shrink: 0; border-top: 2px solid var(--edge); background: #120f0c; padding: 5px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  #minimap-canvas { width: 100%; height: auto; border: 1px solid var(--edge); border-radius: 3px; display: block; background: #0c0a08; }
 
-  /* BOTTOM BAR */
-  #bottombar { background: var(--panel); border-top: 2px solid var(--edge); padding: 5px 8px; display: flex; flex-direction: column; gap: 5px; z-index: 20; }
+  /* BOTTOM TACTICAL CONSOLE */
+  #bottombar { background: linear-gradient(180deg, #241e18 0%, #18130f 100%); border-top: 2px solid var(--edge); padding: 6px 8px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr); gap: 8px; z-index: 20; align-items: stretch; }
+  #bottombar.log-collapsed { grid-template-columns: 1fr; }
+  #bottombar.log-collapsed #log-pane { display: none; }
+  #cmd-pane { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .cmd-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   .act-row { display: flex; align-items: center; gap: 5px; overflow-x: auto; padding-bottom: 2px; }
-  .act-btn { flex-shrink: 0; padding: 4px 8px; font-size: 11px; display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; min-width: 68px; }
-  .act-btn small { font-size: 9px; color: var(--muted); }
-  .pause-btn { padding: 6px 12px; font-size: 12px; font-weight: 700; min-width: 96px; text-align: center; }
-  #log-strip { display: grid; grid-template-columns: 1fr; gap: 4px; }
-  #roll-log { height: 58px; background: #14100d; border: 1px solid var(--edge); border-radius: 4px; padding: 4px 7px; font-size: 11px; line-height: 1.35; overflow-y: auto; }
+  .act-btn { flex-shrink: 0; padding: 4px 8px; font-size: 11px; display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; min-width: 72px; max-width: 155px; }
+  .act-btn strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .act-btn small { font-size: 9px; color: var(--muted); white-space: nowrap; }
+  .pause-btn { padding: 5px 12px; font-size: 12px; font-weight: 700; min-width: 102px; text-align: center; }
+  #log-pane { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .log-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 10px; }
+  .log-tabs { display: flex; gap: 3px; }
+  .log-tabs button { padding: 1px 6px; font-size: 10px; }
+  #roll-log { height: 64px; background: #120e0b; border: 1px solid var(--edge); border-radius: 4px; padding: 4px 7px; font-size: 11px; line-height: 1.35; overflow-y: auto; }
   .c-ok { color: #7ce08e; } .c-bad { color: #ff7a7a; } .c-warn { color: #f2be5c; } .c-mag { color: #8fb4ff; } .c-ban { color: #f5d89a; font-style: italic; } .c-dim { color: var(--muted); }
 
   /* MODALS & CREATION STUDIO */
-  .backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(8,6,5,0.82); display: flex; align-items: center; justify-content: center; padding: 10px; }
-  .modal { width: 100%; max-width: 820px; max-height: 92vh; background: var(--panel); border: 2px solid var(--edge-hi); border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.75); }
-  .m-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--edge); background: #191511; }
+  .backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(7,5,4,0.84); display: flex; align-items: center; justify-content: center; padding: 10px; }
+  .modal { width: 100%; max-width: 860px; max-height: 92vh; background: var(--panel); border: 2px solid var(--edge-hi); border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.8); }
+  .m-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--edge); background: #181410; }
   .m-head h1, .m-head h2 { margin: 0; font-size: 16px; color: var(--gold); letter-spacing: 0.02em; }
   .m-tabs { display: flex; gap: 4px; padding: 6px 14px 0; border-bottom: 1px solid var(--edge); overflow-x: auto; background: #1c1713; }
   .m-tabs button { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: none; padding: 5px 12px; font-size: 12px; }
   .m-tabs button.active { background: var(--panel); border-color: var(--gold); color: var(--gold); font-weight: 700; }
   .m-body { flex: 1; min-height: 0; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 12px; }
-  .m-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--edge); background: #191511; flex-wrap: wrap; }
+  .m-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--edge); background: #181410; flex-wrap: wrap; }
   .grid { display: grid; gap: 7px; }
   .g2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
@@ -108,15 +133,22 @@
   .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   label.fld { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--muted); }
   .chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 12px; background: #3b3021; border: 1px solid var(--gold); font-size: 11px; }
+  .chip button { padding: 0 3px; border: none; background: transparent; color: var(--ink); font-weight: 700; }
   .tag { display: inline-block; padding: 1px 5px; border-radius: 3px; font-size: 10px; border: 1px solid var(--edge); background: #17130f; }
   .tag.leg { border-color: var(--bad); color: #ff9c9c; }
   .tag.adv { border-color: var(--warn); color: #ffd48a; }
+  .preview-box { background: #14100d; border: 1px dashed var(--edge-hi); border-radius: 5px; padding: 6px 8px; font-size: 11px; color: #d8e5ff; }
 
+  @media (max-width: 900px) {
+    #bottombar { grid-template-columns: 1fr; }
+    #roll-log { height: 50px; }
+  }
   @media (max-width: 720px) {
-    #leftnav { width: 52px; padding: 4px 2px; }
+    #leftnav { width: 48px; padding: 4px 2px; }
     #leftnav button { font-size: 9px; padding: 5px 1px; }
-    #party-rail { width: 112px; padding: 4px; }
-    .pc-card canvas { width: 30px; height: 30px; }
+    #party-rail-wrap { width: 118px; }
+    #minimap-box { display: none; }
+    .pc-card canvas { width: 28px; height: 28px; }
     .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .g4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .g3 { grid-template-columns: repeat(2, minmax(0,1fr)); }
@@ -140,8 +172,9 @@
       <button id="btn-dice" class="mono" title="Toggle d20 / d100">d20</button>
       <button id="btn-pts" class="hidden badge-pulse mono">+5 PTS</button>
       <button id="btn-evo" class="hidden badge-pulse mono">EVOLVE</button>
-      <button id="btn-sfx">SFX</button>
-      <button id="btn-settings">⚙</button>
+      <button id="btn-fs" title="Toggle Fullscreen (F)">⛶ Full</button>
+      <button id="btn-sfx" title="Toggle Sound">SFX</button>
+      <button id="btn-settings" title="Settings &amp; Auto-Pause">⚙</button>
     </div>
   </header>
 
@@ -149,17 +182,20 @@
   <div id="mid" class="hidden">
     <!-- Left Nav Rail -->
     <nav id="leftnav" class="sans">
-      <button data-nav="all" title="Select all party (A)"><span class="ic">✦</span>Party</button>
-      <button data-nav="sheet" title="Character Sheet (C)"><span class="ic">♟</span>Sheet</button>
-      <button data-nav="pack" title="Inventory & Gear (I)"><span class="ic">▤</span>Pack</button>
-      <button data-nav="spells" title="Spells & Counter Matrix"><span class="ic">✧</span>Spells</button>
-      <button data-nav="journal" title="Persistent Journal (J)"><span class="ic">⌸</span>Journal</button>
-      <button data-nav="hold" title="Stronghold Ledger"><span class="ic">♜</span>Hold</button>
-      <button data-nav="rest" title="Rest / Camp (R)"><span class="ic">☾</span>Rest</button>
-      <button data-nav="map" title="Area / Travel Map (M)"><span class="ic">◈</span>Map</button>
+      <button data-nav="all" title="Select all party (A)"><span class="ic">✦</span><span class="lbl">Party</span></button>
+      <div class="nav-sep"></div>
+      <button data-nav="sheet" title="Character Sheet (C)"><span class="ic">♟</span><span class="lbl">Sheet</span></button>
+      <button data-nav="pack" title="Inventory & Gear (I)"><span class="ic">▤</span><span class="lbl">Pack</span></button>
+      <button data-nav="spells" title="Spells & Custom Skills"><span class="ic">✧</span><span class="lbl">Spells</span></button>
+      <div class="nav-sep"></div>
+      <button data-nav="journal" title="Persistent Journal (J)"><span class="ic">⌸</span><span class="lbl">Journal</span></button>
+      <button data-nav="hold" title="Stronghold Ledger"><span class="ic">♜</span><span class="lbl">Hold</span></button>
+      <button data-nav="map" title="Area / Travel Map (M)"><span class="ic">◈</span><span class="lbl">Map</span></button>
+      <div class="nav-sep"></div>
+      <button data-nav="rest" title="Rest / Camp (R)"><span class="ic">☾</span><span class="lbl">Rest</span></button>
     </nav>
 
-    <!-- Main 2D Isometric/Top-Down Tactical Canvas -->
+    <!-- Main 2D Tactical Canvas -->
     <main id="viewport">
       <canvas id="game-canvas"></canvas>
       <div id="pause-veil"></div>
@@ -169,14 +205,31 @@
       <div id="toast-box" class="sans"></div>
     </main>
 
-    <!-- Right Party Portrait Rail (up to 6) -->
-    <aside id="party-rail" class="sans"></aside>
+    <!-- Right Party Rail + Minimap -->
+    <aside id="party-rail-wrap" class="sans">
+      <div class="rail-head"><span>Party</span><span id="party-count" class="mono">1/6</span></div>
+      <div id="party-rail" class="scroll"></div>
+      <div id="minimap-box">
+        <canvas id="minimap-canvas" width="152" height="106"></canvas>
+      </div>
+    </aside>
   </div>
 
-  <!-- BOTTOM TACTICAL BAR -->
+  <!-- BOTTOM TACTICAL CONSOLE -->
   <footer id="bottombar" class="hidden sans">
-    <div class="act-row" id="act-row"></div>
-    <div id="log-strip">
+    <div id="cmd-pane">
+      <div class="cmd-top" id="cmd-top"></div>
+      <div class="act-row" id="act-row"></div>
+    </div>
+    <div id="log-pane">
+      <div class="log-head">
+        <div class="log-tabs">
+          <button data-lf="all" class="active">All</button>
+          <button data-lf="combat">Combat</button>
+          <button data-lf="story">Story</button>
+        </div>
+        <button id="btn-log-toggle" title="Toggle Log Pane" style="padding:1px 6px;font-size:10px">Hide</button>
+      </div>
       <div id="roll-log" class="mono scroll"></div>
     </div>
   </footer>
@@ -438,6 +491,9 @@ let selectedIds = [];
 let hoverObj = null;
 let dragBox = null;
 let camX = 0, camY = 0;
+let logFilter = 'all';
+let logCollapsed = false;
+let isTheater = false;
 
 const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
@@ -449,20 +505,269 @@ function clockStr(m) {
   const d=Math.floor(m/1440)+1, mo=Math.floor((d-1)/30)+1, dom=((d-1)%30)+1;
   return `${String(Math.floor((m%1440)/60)).padStart(2,'0')}:${String(Math.floor(m%60)).padStart(2,'0')} · Y1 M${mo} D${dom}`;
 }
+const escHtml = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+// ============================================================
+// CUSTOM SKILL & TRAIT DESCRIPTION PARSERS
+// ============================================================
+const SKILL_DT_LIST = ['slash','blunt','pierce','fire','ice','acid','poison','magic','dark','radiant','sonic','breach','heal','ward_phys','ward_mag','craft','forage','social','appraise'];
+const MAG_DTS = new Set(['fire','ice','acid','poison','magic','dark','radiant','sonic','breach']);
+const SELF_DTS = new Set(['heal','ward_phys','ward_mag','craft','forage','social','appraise']);
+
+function parseSkillFromDescription(name, selectedDt, rawDesc='', overrides={}) {
+  const txt = `${name||''} ${rawDesc||''}`.toLowerCase();
+  let dt = selectedDt || 'magic';
+  // Only infer dt from text if caller passed 'auto' or empty, else honor user selection
+  if (selectedDt === 'auto' || !selectedDt) {
+    const hasElem = /\b(fire|flame|ember|inferno|burn|blaze|scorch|cinder|magma|solar|pyro|ice|frost|freez\w*|chill\w*|blizzard|glacial|snow|cold|cryo|acid|corrod\w*|dissolv\w*|vitriol|poison\w*|venom\w*|toxic|plague|spore\w*|blight|radiant|holy|dawn|smite|divine|dark|void|necrot\w*|abyss\w*|curse\w*|blood|sanguine|vampir\w*|sonic|sound|shriek|scream|roar|thunder|shockwave)\b/.test(txt);
+    const hasPhys = /\b(slash|cut|blade|cleave|rend|claw|slice|sword|axe|whip|stab|pierce|fang|bite|arrow|lance|spear|thrust|puncture|needle|slam|crush|smash|bash|punch|hammer|blunt|quake|club)\b/.test(txt);
+    if (!hasElem && !hasPhys && /\b(strip|dispel|breach|unravel|nullify)\w*|\bbreak\w*\s+(?:the\s+|enemy\s+)?ward|\bremove\w*\s+(?:the\s+|enemy\s+)?ward|\bpierce\w*\s+veil/.test(txt)) dt = 'breach';
+    else if (/\b(heal|mend|restore\s+hp|cure|rejuvenat\w*|salve|sanctuary|prayer)\b/.test(txt)) dt = 'heal';
+    else if (/\b(stone\s*skin|physical\s*ward|iron\s*skin|bark\s*skin|physical\s*shield)\b/.test(txt) && !/\b(shatter|break|strip|crush)\w*\s+stone/.test(txt)) dt = 'ward_phys';
+    else if (/\b(aether\s*veil|spell\s*ward|magic\s*shield|mirror\s*ward)\b/.test(txt) && !/\b(strip|break|breach|dispel|remove)\w*\s+(?:aether\s+)?veil/.test(txt)) dt = 'ward_mag';
+    else if (/\b(apprais\w*|inspect|detect\s*trap|reveal|scan|sense\s*ward)\b/.test(txt)) dt = 'appraise';
+    else if (/\b(brew|craft|alchem\w*|forge|distill|potions?)\b/.test(txt)) dt = 'craft';
+    else if (/\b(forag\w*|scaveng\w*|gather|harvest)\b/.test(txt)) dt = 'forage';
+    else if (/\b(persuad\w*|charm|rally|inspir\w*|diplomac\w*|social|taunt)\b/.test(txt)) dt = 'social';
+    else if (/\b(fire|flame|ember|inferno|burn|blaze|scorch|cinder|magma|solar|pyro)\b/.test(txt)) dt = 'fire';
+    else if (/\b(ice|frost|freez\w*|chill\w*|blizzard|glacial|snow|cold|cryo)\b/.test(txt)) dt = 'ice';
+    else if (/\b(acid|corrod\w*|dissolv\w*|melt|slime|vitriol)\b/.test(txt)) dt = 'acid';
+    else if (/\b(poison\w*|venom\w*|toxic|plague|spore\w*|blight)\b/.test(txt)) dt = 'poison';
+    else if (/\b(radiant|holy|light|dawn|smite|divine|star)\b/.test(txt)) dt = 'radiant';
+    else if (/\b(dark|shadow|void|necrot\w*|abyss\w*|curse\w*|blood|sanguine|soul|vampir\w*)\b/.test(txt)) dt = 'dark';
+    else if (/\b(sonic|sound|shriek|scream|roar|thunder|shockwave|echo)\b/.test(txt)) dt = 'sonic';
+    else if (/\b(stab|pierce|fang|bite|arrow|lance|spear|thrust|puncture|needle)\b/.test(txt)) dt = 'pierce';
+    else if (/\b(slam|crush|smash|bash|punch|hammer|blunt|quake|club)\b/.test(txt)) dt = 'blunt';
+    else if (/\b(slash|cut|blade|cleave|rend|claw|slice|sword|axe|whip)\b/.test(txt)) dt = 'slash';
+    else if (/\b(strip|dispel|breach|shatter|unravel|nullify)\w*/.test(txt)) dt = 'breach';
+    else dt = 'magic';
+  }
+
+  // Strip / ward-breaking detection
+  let strip = null;
+  if (dt === 'breach') {
+    if (/aether\s*veil|\bveil\b|magic\s*ward|spell\s*ward/.test(txt) && !/stone\s*skin|\bboth\b|\ball\b|\bany\b/.test(txt)) strip = 'aether_veil';
+    else if (/stone\s*skin|physical\s*ward|armor\s*ward/.test(txt) && !/aether\s*veil|\bboth\b|\ball\b|\bany\b/.test(txt)) strip = 'stone_skin';
+    else strip = 'all';
+  } else if (/\b(shatter|break|crush|strip|pierce)\w*.*stone\s*skin|\bshatter\w*\b/.test(txt)) {
+    strip = 'stone_skin';
+  } else if (/\b(strip|breach|dispel|remove|break)\w*.*\bveil\b|anti-?magic/.test(txt)) {
+    strip = 'aether_veil';
+  } else if (/\b(strip|dispel|remove|break)\w*.*\bward\b/.test(txt)) {
+    strip = 'all';
+  }
+
+  // Status effects
+  const statuses = [];
+  if (/\b(burn|ignit|scorch|blaze|inferno|ember)\w*|set\s*fire/.test(txt)) statuses.push('burn');
+  if (/\b(poison|venom|toxic|plague|blight|spore)\w*/.test(txt)) statuses.push('poison');
+  if (/\b(bleed|hemorrhag|lacerat|gash|rend|tear|crimson)\w*/.test(txt)) statuses.push('bleed');
+  if (/\b(stun|paralyz|freez|frozen|immobiliz|stagger|daze|knockdown|web|bind|snare|shock)\w*/.test(txt)) statuses.push('stun');
+
+  // Area of Effect (word-bounded so 'drain' does NOT match 'rain'!)
+  let aoe = 0;
+  if (/\b(aoe|area|burst|wave|nova|cone|explode|explosion|blast|quake|splash|storm|nearby|cleave|sweep|whirlwind|cloud|rain|tempest|volley)\b|all\s*enem/.test(txt)) {
+    const rm = txt.match(/(\d+(?:\.\d+)?)\s*(?:tile|m\b|radius)/);
+    aoe = rm ? clamp(parseFloat(rm[1]), 1.6, 5.0) : (/\b(cleave|sweep|whirlwind|quake)\b/.test(txt) ? 2.4 : 3.0);
+  }
+
+  // Life drain / vampiric healPct
+  let healPct = 0;
+  if (/\b(drain|siphon|leech|vampir\w*|devour)\b|steal\s*(?:hp|life|health)|absorb\s*(?:hp|life)/.test(txt)) {
+    const pm = txt.match(/(\d{1,3})\s*%/);
+    healPct = pm ? clamp(parseInt(pm[1],10)/100, 0.15, 0.8) : 0.4;
+  }
+
+  // Party heal / mana restore / buff / stealth
+  const partyHeal = dt === 'heal' && /\b(party|everyone|group|team|area|aura|pulse|mass)\b|all\s*all/.test(txt);
+  const mpMatch = txt.match(/(\d+)\s*(?:mp|mana)\b/);
+  const manaRestore = /restore.*(?:mana|mp)|gain.*(?:mana|mp)|channel.*mana|mana\s*surge|refill.*mp|energiz|recover.*mp/.test(txt)
+    ? (mpMatch ? clamp(parseInt(mpMatch[1],10), 6, 40) : 14) : 0;
+  const grantStealth = /\b(stealth|invisib\w*|vanish\w*|cloak|shadowstep|hide|camouflage)\b|mist\s*form/.test(txt);
+  let buff = null;
+  const bm = /\b(fortif\w*|harden\w*|bulwark)\b|armor\s*up|iron\s*stance|shield\s*wall|defense\s*up/.test(txt);
+  const bp = /\b(empower\w*|berserk\w*|frenzy|might|fury|strengthen\w*|rally)\b|boost.*(?:atk|dmg|str|power)|battle\s*cry|war\s*cry/.test(txt);
+  const bs = /\b(haste|quicken\w*|swift|sprint|fleet)\b|boost.*(?:agi|speed)/.test(txt);
+  const br = /\b(regen\w*|renewal)\b|mending\s*aura/.test(txt);
+  if (bm || bp || bs || br) {
+    buff = { dur: 12, armor: bm ? 4 : 0, str: bp ? 8 : 0, agi: bs ? 8 : 0, regen: br ? 3 : 0 };
+  }
+  const pureSupportBuff = !!buff && !statuses.length && dt !== 'breach' && !/\b(damage|strike|hit|bolt|slash|stab|blast|bite|claw|lance|arrow|burn|freeze|acid|poison)\b/.test(txt) && (dt==='ward_phys'||dt==='ward_mag'||dt==='social'||dt==='heal'||/\b(stance|aura|cry|boost|empower|fortif|haste|frenzy)\b/.test(txt));
+
+  // Explicit dice override in description like "3d8" or "4d6"
+  let dice = null;
+  const dm = txt.match(/(\d)\s*d\s*(\d{1,2})/);
+  if (dm) dice = [clamp(parseInt(dm[1],10),1,6), clamp(parseInt(dm[2],10),4,12)];
+  if (!dice) {
+    const strong = /\b(massive|devastat\w*|heavy|huge|ultimate|inferno|meteor|obliterat\w*|crushing|legendary|execute|annihilat\w*|cataclysm)\b/.test(txt);
+    const light = /\b(quick|minor|tiny|fast|light|small|cantrip|flick)\b/.test(txt);
+    if (dt === 'breach') dice = [1,6];
+    else if (dt === 'heal') dice = strong ? [3,8] : light ? [1,8] : [2,6];
+    else if (strong) dice = [3,8];
+    else if (light) dice = [1,6];
+    else if (aoe) dice = [2,6];
+    else if (['slash','blunt','pierce','fire','ice','acid','poison','magic','dark','radiant','sonic'].includes(dt)) dice = [2,6];
+    else dice = [1,6];
+  }
+
+  // Cost type & stat defaults that match the skill's actual flavor!
+  let ct = overrides.ct && overrides.ct !== 'auto' ? overrides.ct : null;
+  if (!ct) {
+    if (/\b(stamina|st|physical|martial|weapon|muscle|sprint|dash|sweep|cleave|slam|bite|claw|dagger|sword|axe|bow|spear|hammer)\b/.test(txt) && !/\b(mana|mp|spell|arcane|magic|aether|rune|curse|holy|radiant)\b/.test(txt)) ct = 'st';
+    else if (/\b(mana|mp|spell|arcane|magic|aether|rune|frost|fire|flame|acid|dark|shadow|holy|radiant|heal|ward|breach|dispel)\b/.test(txt)) ct = 'mp';
+    else ct = (['slash','blunt','pierce','forage'].includes(dt)) ? 'st' : 'mp';
+  }
+
+  let stat = overrides.stat && overrides.stat !== 'auto' ? overrides.stat : null;
+  if (!stat) {
+    if (/\b(cunning|stealth|sneak|dagger|bow|arrow|precision|accuracy|aim|backstab|poison|venom|web|forage)\b/.test(txt)) stat = 'dex';
+    else if (/\b(swift|speed|leap|dash|dive|wind|aerial|acrobat|agile|reflex)\b|claw\s*rake/.test(txt)) stat = 'agi';
+    else if (dt === 'social' || dt === 'ward_phys' || /\b(endur\w*|willpower|courage|roar|rally|persuad\w*|resilien\w*)\b/.test(txt)) stat = 'con';
+    else if (['slash','blunt','pierce'].includes(dt) && !/\b(spell|magic|arcane|dagger|bow|arrow|backstab|sneak|speed|dive)\b/.test(txt)) stat = 'str';
+    else if (dt === 'forage') stat = 'dex';
+    else stat = 'int';
+  }
+
+  let rng = (overrides.rng !== undefined && overrides.rng !== '' && !isNaN(Number(overrides.rng))) ? clamp(Number(overrides.rng), 0, 12) : null;
+  if (rng === null) {
+    const rm2 = txt.match(/range\s*(\d+(?:\.\d+)?)/);
+    if (rm2) rng = clamp(parseFloat(rm2[1]), 0, 12);
+    else if (SELF_DTS.has(dt) || pureSupportBuff || grantStealth && !/strike|slash|stab|bolt|blast/.test(txt)) rng = 0;
+    else if (['slash','blunt','pierce'].includes(dt) && !/arrow|throw|lance|wave|beam|ranged|bow|dart|spear\s*throw|project/.test(txt)) rng = aoe ? 2.4 : 1.9;
+    else if (dt === 'breach') rng = 7.5;
+    else rng = 7.0;
+  }
+
+  let cost = (overrides.cost !== undefined && overrides.cost !== '' && !isNaN(Number(overrides.cost))) ? clamp(Math.round(Number(overrides.cost)), 1, 45) : null;
+  if (cost === null) {
+    let c = dt==='appraise' ? 2 : dt==='social' ? 4 : dt==='forage' ? 5 : dt==='craft' ? 7 : dt==='breach' ? 8 : (ct==='st' ? 6 : 7);
+    if (aoe) c += 3;
+    if (statuses.length) c += 1;
+    if (partyHeal) c += 3;
+    if (healPct) c += 2;
+    if (strip && dt !== 'breach') c += 2;
+    if (dice[0] >= 3) c += 3;
+    if (buff) c += 2;
+    cost = clamp(c, 2, 24);
+  }
+
+  const cleanDesc = (rawDesc || '').trim() || `Custom ${dt} skill.`;
+  const cat = SELF_DTS.has(dt) ? (dt==='craft'?'Crafting':dt==='forage'?'Survival':dt==='social'?'Social':dt==='appraise'?'Utility':'Magic') : (ct==='st' ? 'Combat' : 'Magic');
+
+  return {
+    id: 'cs_' + Date.now() + '_' + rnd(10,99),
+    name: (name || 'Custom Skill').trim(),
+    cat, dt, ct, cost, dice, rng, stat,
+    strip: strip || undefined,
+    st: statuses[0] || undefined,
+    statuses: statuses.length ? statuses : undefined,
+    aoe: aoe || undefined,
+    healPct: healPct || undefined,
+    partyHeal: partyHeal || undefined,
+    manaRestore: manaRestore || undefined,
+    grantStealth: grantStealth || undefined,
+    buff: buff || undefined,
+    selfBuff: pureSupportBuff || undefined,
+    custom: true,
+    desc: cleanDesc
+  };
+}
+
+function formatSkillEffects(sk) {
+  if (!sk) return '';
+  const parts = [];
+  parts.push(`${sk.cost} ${(sk.ct||'mp').toUpperCase()}`);
+  parts.push((sk.stat||'int').toUpperCase());
+  parts.push(sk.rng > 0 ? `rng ${sk.rng}` : 'self/party');
+  if (sk.dice && !['craft','forage','social','appraise','ward_phys','ward_mag'].includes(sk.dt)) parts.push(`${sk.dice[0]}d${sk.dice[1]} ${sk.dt}`);
+  else parts.push(sk.dt);
+  if (sk.strip) parts.push(`strips ${sk.strip==='all'?'any ward':sk.strip.replace('_',' ')}`);
+  if (sk.aoe) parts.push(`AoE ${sk.aoe}`);
+  const sts = sk.statuses || (sk.st ? [sk.st] : []);
+  if (sts.length) parts.push(sts.join('/'));
+  if (sk.healPct) parts.push(`drain ${Math.round(sk.healPct*100)}%`);
+  if (sk.partyHeal) parts.push('party heal');
+  if (sk.manaRestore) parts.push(`+${sk.manaRestore} MP`);
+  if (sk.grantStealth) parts.push('stealth');
+  if (sk.buff) {
+    const b=[];
+    if (sk.buff.armor) b.push(`+${sk.buff.armor} ARM`);
+    if (sk.buff.str) b.push(`+${sk.buff.str} STR`);
+    if (sk.buff.agi) b.push(`+${sk.buff.agi} AGI`);
+    if (sk.buff.regen) b.push(`+${sk.buff.regen} HP/t`);
+    if (b.length) parts.push(`buff ${b.join(', ')}`);
+  }
+  return parts.join(' · ');
+}
+
+function parseTraitFromDescription(name, rawDesc='') {
+  const txt = `${name||''} ${rawDesc||''}`.toLowerCase();
+  const bonus = {};
+  const addB = (k,v) => { bonus[k] = clamp((bonus[k]||0)+v, -10, 20); };
+
+  // Parse explicit "+N STAT" patterns
+  const statMap = { str:'str', strength:'str', vit:'vit', vitality:'vit', int:'int', intelligence:'int', agi:'agi', agility:'agi', dex:'dex', dexterity:'dex', mna:'man', man:'man', mana:'man', con:'con', constitution:'con', will:'con', willpower:'con' };
+  const re = /([+-]\d+)\s*(str|strength|vit|vitality|int|intelligence|agi|agility|dex|dexterity|mna|man|mana|con|constitution|will|willpower)\b/g;
+  let m; while ((m = re.exec(txt)) !== null) { addB(statMap[m[2]], parseInt(m[1],10)); }
+
+  // Keyword bonuses if none explicitly matched or complementary
+  if (/iron|titan|brawl|mighty|giant|strong|brute|warrior|berserk/.test(txt) && !bonus.str) addB('str', 4);
+  if (/hardy|endur|tough|stalwart|healthy|vital|tank/.test(txt) && !bonus.vit) addB('vit', 4);
+  if (/swift|fast|quick|fleet|wind|nimble|acrobat|fox|cat|hawk/.test(txt) && !bonus.agi) addB('agi', 4);
+  if (/craft|tinker|smith|rogue|stealth|trap|keen|sharp|precision|sniper|shadow|thief|eye/.test(txt) && !bonus.dex) addB('dex', 4);
+  if (/scholar|genius|arcane|wise|sage|mystic|prodigy|mind|magic|spell/.test(txt) && !bonus.int) addB('int', 4);
+  if (/mana|aether|leyline|channel|wellspring|spirit|soul/.test(txt) && !bonus.man) addB('man', 5);
+  if (/will|resolve|fearless|unbreak|stoic|determined|mind\s*guard/.test(txt) && !bonus.con) addB('con', 5);
+
+  let armor = 0;
+  const am = txt.match(/\+(\d+)\s*(?:arm|armor|def|defense)/);
+  if (am) armor = clamp(parseInt(am[1],10), 1, 8);
+  else if (/scale|shell|hide|carapace|armor|plated|stone\s*skin/.test(txt)) armor = 2;
+
+  const resist = [];
+  for (const el of ['fire','ice','acid','poison','dark','radiant','slash','blunt','pierce','magic']) {
+    if (new RegExp(`(?:resist|immune|proof|ward|affinity|blood).*${el}|${el}.*(?:resist|proof|ward|kin|born|touched)`).test(txt)) resist.push(el);
+  }
+  const rollMod = /luck|fortun|fate|blessed|gambler|charm|serendip/.test(txt) ? 1 : 0;
+  const regen = /regen|heal.*time|mend.*self|troll|slime\s*core|immortal|renewal/.test(txt) ? 2 : 0;
+  if (!Object.keys(bonus).length && !armor && !resist.length && !rollMod && !regen) addB('int', 2), addB('con', 2);
+
+  return {
+    id: 'ct_' + Date.now() + '_' + rnd(10,99),
+    name: (name||'Custom Trait').trim(),
+    desc: (rawDesc||'').trim() || formatTraitEffects({bonus,armor,resist,rollMod,regen}),
+    bonus, armor, resist: resist.length ? resist : undefined,
+    rollMod: rollMod || undefined, regen: regen || undefined, custom: true
+  };
+}
+
+function formatTraitEffects(t) {
+  const parts = [];
+  for (const [k,v] of Object.entries(t.bonus||{})) if (v) parts.push(`${v>0?'+':''}${v} ${k.toUpperCase()}`);
+  if (t.armor) parts.push(`+${t.armor} ARM`);
+  if (t.resist && t.resist.length) parts.push(`resist ${t.resist.join('/')}`);
+  if (t.rollMod) parts.push(`+${t.rollMod} checks`);
+  if (t.regen) parts.push(`+${t.regen} HP regen`);
+  return parts.join(' · ') || 'Custom trait';
+}
+
 function derived(u) {
   const sp = SPECIES[u.sp] || SPECIES.human;
   const evo = u.evoId ? sp.evos.find(e=>e.id===u.evoId) : null;
   const eff = {};
   let arm = (u.armor != null ? u.armor : sp.armor) + (evo ? evo.armor : 0);
+  const bf = u.buffs || [];
   for (const k of ['str','vit','int','agi','dex','man','con']) {
     const base = (u.baseOverride && u.baseOverride[k]!=null) ? u.baseOverride[k] : (u.stats ? u.stats[k] : sp.base[k]);
     const trB = (u.traits||[]).reduce((s,t)=>s+((t.bonus&&t.bonus[k])||0),0);
     const eqB = Object.values(u.equipped||{}).reduce((s,id)=>s+((id&&ITEMS[id]&&ITEMS[id].bonus&&ITEMS[id].bonus[k])||0),0);
     const blB = (u.blessings||[]).reduce((s,b)=>s+((b.boon&&b.boon[k])||0),0);
-    eff[k] = clamp(base + ((u.alloc&&u.alloc[k])||0) + ((u.evoBonus&&u.evoBonus[k])||0) + trB + eqB + blB, 1, 999);
+    const bfB = bf.reduce((s,b)=>s+(b[k]||0),0);
+    eff[k] = clamp(base + ((u.alloc&&u.alloc[k])||0) + ((u.evoBonus&&u.evoBonus[k])||0) + trB + eqB + blB + bfB, 1, 999);
   }
   arm += (u.traits||[]).reduce((s,t)=>s+(t.armor||0),0);
   arm += Object.values(u.equipped||{}).reduce((s,id)=>s+((id&&ITEMS[id]&&ITEMS[id].armor)||0),0);
+  arm += bf.reduce((s,b)=>s+(b.armor||0),0);
   return { eff, arm, maxHp:50+eff.vit+eff.con, maxMp:25+eff.man*3, maxSt:40+eff.dex+eff.agi };
 }
 function healthPct(u) { return Math.max(0, Math.floor((u.hp/derived(u).maxHp)*100)); }
@@ -475,7 +780,8 @@ function rollCheck(u, statVal, dcBase, kind='physical', extra=0) {
   const die = state.diceMode, maxR = die==='d100'?100:20;
   const raw = rnd(1,maxR), sm = die==='d100'?Math.floor(statVal*0.45):Math.floor(statVal/10);
   const hpP = healthPct(u), pen = hpP>=50?0:(hpP>=25&&kind==='physical')?-2:(hpP>=10&&kind==='physical')?-4:hpP<10?-6:0;
-  const luck = (u.isPC && hasTrait(u,'lucky_adventurer')) ? (die==='d100'?5:1) : 0;
+  const trMod = (u.traits||[]).reduce((s,t)=>s+(t.rollMod||0),0);
+  const luck = trMod ? (die==='d100'?trMod*5:trMod) : 0;
   const df = (u.isPC && state.difficulty==='Nightmare') ? 2 : (u.isPC && state.difficulty==='Hard') ? 1 : 0;
   const total = raw + sm + extra + (die==='d100'?pen*5:pen) + luck;
   const dc = die==='d100'?clamp((dcBase+df)*5,10,95):clamp(dcBase+df,3,19);
@@ -492,9 +798,10 @@ function dmgMult(dt, spId, traits=[]) {
   return 1;
 }
 
-function logLine(msg, cls='') {
-  state.log.unshift({ t: clockStr(state.minutes).slice(0,5), msg, cls });
-  if (state.log.length > 50) state.log.pop();
+function logLine(msg, cls='', cat=null) {
+  if (!cat) cat = (cls==='c-ban'||cls==='c-ok'&&/Entered|Recruited|Reborn|Claimed|Allied|Blessed|Quest/.test(msg)||/PAUSED|AUTO-PAUSE/.test(msg)) ? 'story' : (cls==='c-bad'||cls==='c-mag'||cls==='c-warn'||/hits|misses|Defeated|casts|strikes|strips|shatters|TRAP|reflects|absorbs/.test(msg)) ? 'combat' : 'story';
+  state.log.unshift({ t: clockStr(state.minutes).slice(0,5), msg, cls, cat });
+  if (state.log.length > 80) state.log.pop();
   renderLog();
 }
 function recordEvent(prio, title, summary, outcome, know='Party / Witnesses') {
@@ -506,8 +813,14 @@ function toast(msg) {
   el.className='toast'; el.textContent=msg; b.appendChild(el);
   setTimeout(()=>{el.style.opacity='0'; el.style.transition='opacity .3s'; setTimeout(()=>el.remove(),310);}, 2200);
 }
-const floats = [], projs = [], rings = [];
+const floats = [], projs = [], rings = [], slashes = [], sparks = [];
 function floatTxt(tx,ty,txt,col='#fff',sz=12) { floats.push({x:tx*TILE,y:ty*TILE-10,txt,col,sz,life:1.1,max:1.1}); }
+function spawnSparks(wx, wy, col='#ffe875', count=8) {
+  for (let i=0;i<count;i++) {
+    const ang = Math.random()*Math.PI*2, spd = 28 + Math.random()*65;
+    sparks.push({ x:wx*TILE, y:wy*TILE, vx:Math.cos(ang)*spd, vy:Math.sin(ang)*spd-15, col, life:0.28+Math.random()*0.22, max:0.5, sz:2+Math.random()*2 });
+  }
+}
 
 function saveGame() { try { if (state) localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {} }
 function loadGame() { try { const r=localStorage.getItem(SAVE_KEY); return r?JSON.parse(r):null; } catch (e) { return null; } }
@@ -524,7 +837,7 @@ function startNewGame(cfg) {
     baseOverride:cfg.baseOverride||null, alloc:cfg.alloc||{str:1,vit:1,int:1,agi:1,dex:1,man:1,con:1},
     traits:cfg.traits||[], blessings:[], equipped:{weapon:null,armor:null,charm:null},
     skills:cfg.skills.length?cfg.skills.map(s=>({...s,rank:1,uses:0})):[{...sp.skill,rank:1,uses:0}],
-    cond:{}, wards:[], stealth:false, ai:'manual', order:null, atkCd:0, flash:0, alive:true, opinion:100,
+    cond:{}, wards:[], buffs:[], stealth:false, ai:'manual', order:null, atkCd:0, flash:0, lunge:0, alive:true, opinion:100,
     titles:sp.rarity==='Legendary'?['Otherworld Soul','Nightmare-Born']:['Otherworld Soul']
   };
   const d = derived(pc); pc.hp=d.maxHp; pc.mp=d.maxMp; pc.st=d.maxSt;
@@ -589,6 +902,20 @@ function issueAttackOrder(enemy) {
   floatTxt(enemy.x, enemy.y, 'TARGET', '#ff9466', 10);
 }
 
+function applyBuffToUnit(u, sk) {
+  if (!sk.buff) return;
+  if (!u.buffs) u.buffs = [];
+  u.buffs = u.buffs.filter(b => b.src !== sk.name);
+  u.buffs.push({ src: sk.name, ...sk.buff });
+  const parts = [];
+  if (sk.buff.armor) parts.push(`+${sk.buff.armor} ARM`);
+  if (sk.buff.str) parts.push(`+${sk.buff.str} STR`);
+  if (sk.buff.agi) parts.push(`+${sk.buff.agi} AGI`);
+  if (sk.buff.regen) parts.push(`REGEN`);
+  floatTxt(u.x, u.y-0.2, parts.join(' ') || 'BUFF', '#ffe875', 10);
+  rings.push({ x:u.x*TILE, y:u.y*TILE, r:6, maxR:34, col:'#ffe875', life:0.45 });
+}
+
 function triggerSkillForSelected(skIdx) {
   const u = state.party.find(m=>m.alive && selectedIds.includes(m.id));
   if (!u || !u.skills[skIdx]) return;
@@ -596,40 +923,75 @@ function triggerSkillForSelected(skIdx) {
   if (sk.ct==='mp' && u.mp<sk.cost) { toast(`${u.name} needs ${sk.cost} MP`); return; }
   if (sk.ct==='st' && u.st<sk.cost) { toast(`${u.name} needs ${sk.cost} ST`); return; }
 
+  const spend = () => { if (sk.ct==='mp') u.mp-=sk.cost; else u.st-=sk.cost; skillUsed(sk); };
+
   // Immediate self / party / utility skills
   if (sk.dt==='heal') {
-    if (sk.ct==='mp') u.mp-=sk.cost; else u.st-=sk.cost;
-    const low = activeParty().sort((a,b)=>healthPct(a)-healthPct(b))[0];
-    const amt = rollDice(sk.dice[0],sk.dice[1]) + Math.floor(derived(u).eff.int/4);
-    healUnit(low, amt, 0, 0); SFX.heal(); floatTxt(low.x,low.y,`+${amt} HP`,'#7ce08e',12);
-    logLine(`${u.name} casts ${sk.name} on ${low.name} (+${amt} HP).`, 'c-ok');
-    skillUsed(sk); renderPartyRail(); return;
+    spend();
+    const statBonus = Math.floor(derived(u).eff[sk.stat||'int']/4) + (sk.rank-1)*2;
+    const targets = sk.partyHeal ? activeParty() : [activeParty().sort((a,b)=>healthPct(a)-healthPct(b))[0]];
+    const amt = rollDice(sk.dice[0],sk.dice[1]) + statBonus;
+    targets.forEach(t => {
+      healUnit(t, amt, sk.manaRestore||0, 0);
+      if (sk.buff) applyBuffToUnit(t, sk);
+      floatTxt(t.x,t.y,`+${amt} HP`,'#7ce08e',12);
+      rings.push({ x:t.x*TILE, y:t.y*TILE, r:6, maxR:28, col:'#7ce08e', life:0.45 });
+    });
+    SFX.heal();
+    logLine(`${u.name} casts ${sk.name} on ${sk.partyHeal?'the party':targets[0].name} (+${amt} HP${sk.manaRestore?`, +${sk.manaRestore} MP`:''}).`, 'c-ok', 'combat');
+    renderPartyRail(); return;
   }
   if (sk.dt==='ward_phys' || sk.dt==='ward_mag') {
-    if (sk.ct==='mp') u.mp-=sk.cost; else u.st-=sk.cost;
+    spend();
     const wt = sk.dt==='ward_phys'?'stone_skin':'aether_veil';
     u.wards = u.wards.filter(w=>w.type!==wt);
     u.wards.push({ type:wt, charges:wt==='stone_skin'?3:2 });
+    if (sk.buff) applyBuffToUnit(u, sk);
+    if (sk.manaRestore) healUnit(u,0,sk.manaRestore,0);
+    if (sk.grantStealth) u.stealth = true;
+    rings.push({ x:u.x*TILE, y:u.y*TILE, r:8, maxR:34, col:wt==='stone_skin'?'#d9d4c7':'#8fb4ff', life:0.45 });
     SFX.ward(); floatTxt(u.x,u.y,wt==='stone_skin'?'STONE SKIN':'AETHER VEIL','#8fb4ff',11);
-    logLine(`${u.name} raises ${sk.name}!`, 'c-mag');
-    skillUsed(sk); renderPartyRail(); return;
+    logLine(`${u.name} raises ${sk.name}!`, 'c-mag', 'combat');
+    renderPartyRail(); return;
   }
   if (sk.dt==='craft') {
-    if (sk.ct==='mp') u.mp-=sk.cost; else u.st-=sk.cost;
-    addInv('herb',1); SFX.coin(); logLine(`${u.name} brews 1 Healing Herb.`, 'c-ok'); skillUsed(sk); return;
+    spend();
+    addInv('herb',1);
+    if (sk.manaRestore) healUnit(u,0,sk.manaRestore,0);
+    if (sk.buff) applyBuffToUnit(u, sk);
+    SFX.coin(); logLine(`${u.name} uses ${sk.name} (+1 Healing Herb).`, 'c-ok', 'story'); return;
   }
   if (sk.dt==='forage') {
-    if (sk.ct==='mp') u.mp-=sk.cost; else u.st-=sk.cost;
-    healUnit(u,4,0,16); addInv('herb',1); SFX.heal(); logLine(`${u.name} forages supplies (+16 ST, +1 Herb).`, 'c-ok'); skillUsed(sk); return;
+    spend();
+    healUnit(u,4,sk.manaRestore||0,16); addInv('herb',1);
+    if (sk.grantStealth) u.stealth = true;
+    if (sk.buff) applyBuffToUnit(u, sk);
+    SFX.heal(); logLine(`${u.name} uses ${sk.name} (+16 ST, +1 Herb).`, 'c-ok', 'story'); return;
   }
   if (sk.dt==='social') {
-    if (sk.ct==='mp') u.mp-=sk.cost; else u.st-=sk.cost;
+    spend();
     state.party.filter(m=>!m.isPC).forEach(m=>m.opinion=clamp(m.opinion+5,-100,100));
-    SFX.coin(); logLine(`${u.name} lifts party spirits (+5 Approval).`, 'c-ban'); skillUsed(sk); renderPartyRail(); return;
+    if (sk.buff) activeParty().forEach(m => applyBuffToUnit(m, sk));
+    if (sk.manaRestore) activeParty().forEach(m => healUnit(m,0,Math.floor(sk.manaRestore/2),0));
+    SFX.coin(); logLine(`${u.name} uses ${sk.name} (+5 Approval${sk.buff?', party buffed':''}).`, 'c-ban', 'story'); renderPartyRail(); return;
   }
   if (sk.dt==='appraise') {
-    if (sk.ct==='mp') u.mp-=sk.cost; else u.st-=sk.cost;
-    runAppraise(u, true); skillUsed(sk); return;
+    spend();
+    if (sk.grantStealth) u.stealth = true;
+    if (sk.manaRestore) healUnit(u,0,sk.manaRestore,0);
+    runAppraise(u, true); return;
+  }
+  if (sk.selfBuff || (sk.rng === 0 && (sk.buff || sk.grantStealth || sk.manaRestore))) {
+    spend();
+    const targets = sk.aoe ? activeParty() : [u];
+    targets.forEach(t => {
+      if (sk.buff) applyBuffToUnit(t, sk);
+      if (sk.manaRestore) { healUnit(t,0,sk.manaRestore,0); floatTxt(t.x,t.y,`+${sk.manaRestore} MP`,'#84adff',11); }
+      if (sk.grantStealth) { t.stealth = true; floatTxt(t.x,t.y,'STEALTH','#b8e0ff',11); }
+    });
+    SFX.mag();
+    logLine(`${u.name} activates ${sk.name}! (${formatSkillEffects(sk)})`, 'c-mag', 'combat');
+    renderPartyRail(); renderActBar(); return;
   }
 
   // Offensive / Breach: queue onto current target or nearest enemy!
@@ -639,7 +1001,7 @@ function triggerSkillForSelected(skIdx) {
   if (!target) { toast('No enemy in sight!'); return; }
   u.order = { type:'skill', targetId:target.id, skill:sk };
   floatTxt(target.x, target.y, sk.name.toUpperCase(), '#8fb4ff', 10);
-  if (paused) logLine(`Queued ${u.name}: ${sk.name} → ${target.name} (press Space to execute).`, 'c-mag');
+  if (paused) logLine(`Queued ${u.name}: ${sk.name} → ${target.name} (press Space to execute).`, 'c-mag', 'combat');
 }
 
 function skillUsed(sk) {
@@ -648,93 +1010,140 @@ function skillUsed(sk) {
   if (sk.rank<5 && sk.uses>=reqs[sk.rank]) { sk.rank++; toast(`${sk.name} reached Rank ${['I','II','III','IV','V'][sk.rank-1]}!`); SFX.lv(); }
 }
 
+function killEnemyCheck(e, z) {
+  if (e.hp > 0) return false;
+  z.enemies = z.enemies.filter(x=>x.id!==e.id);
+  spawnSparks(e.x, e.y, '#ff9466', 14);
+  const coins = rnd(14, 38) + (e.tier==='Boss'?200:0);
+  state.coins += coins; SFX.coin();
+  const shareXp = Math.max(8, Math.floor(e.xp / Math.max(1, activeParty().length)));
+  const shareEvo = Math.max(4, Math.floor(e.evo / Math.max(1, activeParty().length)));
+  const pc = state.party[0];
+  pc.xp += shareXp; pc.evoXp += shareEvo;
+  while (pc.xp >= xpReq(pc.level)) {
+    pc.xp -= xpReq(pc.level); pc.level++; pc.statPts += 5;
+    SFX.lv(); toast(`LEVEL ${pc.level}! +5 Stat Pts`);
+    logLine(`${pc.name} reached Level ${pc.level}! (+5 stat points)`, 'c-warn', 'story');
+  }
+  state.bestiary[e.name] = { sp:e.sp, weak:(SPECIES[e.sp].weak||[]).join(', ')||'None', slain:(state.bestiary[e.name]?.slain||0)+1 };
+  logLine(`Defeated ${e.name}! +${shareXp} XP, +${shareEvo} Evo, +${coins} CP.`, 'c-ok', 'combat');
+  if (e.id==='overseer') {
+    state.quests.find(q=>q.id==='q_overseer').status='COMPLETED';
+    addInv('scroll_breach',1);
+    recordEvent('CRITICAL','Vault Overseer Destroyed','Party broke the automaton wards and defeated the Overseer.','Earned 200+ CP & Scroll: Veil Breach.');
+  }
+  renderPartyRail();
+  return true;
+}
+
+function dtColor(dt) {
+  return dt==='fire'?'#ff8c42':dt==='ice'?'#7ee8fa':dt==='acid'?'#9ef01a':dt==='poison'?'#c77dff':dt==='radiant'?'#fff3a3':dt==='dark'?'#b56576':dt==='sonic'?'#a0c4ff':dt==='breach'?'#ffe875':'#e0b354';
+}
+
 function resolveStrike(u, e, sk=null) {
   const d = derived(u), z = getZone();
   const isBreach = sk && sk.dt==='breach';
-  const isMag = sk && (sk.dt==='fire'||sk.dt==='ice'||sk.dt==='acid'||sk.dt==='magic'||sk.dt==='dark'||sk.dt==='radiant'||isBreach);
+  const isMag = sk && MAG_DTS.has(sk.dt);
   if (sk) {
     if (sk.ct==='mp' && u.mp<sk.cost) return;
     if (sk.ct==='st' && u.st<sk.cost) return;
     if (sk.ct==='mp') u.mp-=sk.cost; else u.st-=sk.cost;
     skillUsed(sk);
-    if (sk.rng > 2.6) projs.push({ x:u.x*TILE, y:u.y*TILE, tx:e.x*TILE, ty:e.y*TILE, col:isBreach?'#ffe875':isMag?'#7fa6ff':'#e0b354', life:0.22 });
+    if (sk.buff) applyBuffToUnit(u, sk);
+    if (sk.manaRestore) { healUnit(u,0,sk.manaRestore,0); floatTxt(u.x,u.y,`+${sk.manaRestore} MP`,'#84adff',10); }
+  }
+  u.lunge = 0.16;
+  const col = sk ? dtColor(sk.dt) : '#f0e0c0';
+  if (sk && sk.rng > 2.6) {
+    projs.push({ x:u.x*TILE, y:u.y*TILE, tx:e.x*TILE, ty:e.y*TILE, col, life:0.24, max:0.24 });
+  } else {
+    slashes.push({ x:e.x*TILE, y:e.y*TILE, ang:Math.atan2(e.y-u.y, e.x-u.x), col, life:0.18, max:0.18, r:sk&&sk.aoe?34:22 });
+  }
+  if (sk && sk.aoe) {
+    rings.push({ x:e.x*TILE, y:e.y*TILE, r:8, maxR:sk.aoe*TILE, col, life:0.45 });
   }
 
-  // MAGIC-CHESS WARD INTERACTIONS!
-  if (isBreach) {
-    SFX.ward();
-    if (!e.wards.length) { floatTxt(e.x,e.y,'NO WARDS','#b3a286',10); return; }
-    const idx = sk.strip==='all' ? 0 : e.wards.findIndex(w=>w.type===sk.strip);
-    if (idx >= 0) {
-      const removed = e.wards.splice(idx,1)[0];
-      floatTxt(e.x,e.y,`${removed.type==='aether_veil'?'VEIL':'SKIN'} STRIPPED!`,'#ffe875',11);
-      logLine(`${u.name} strips ${e.name}'s ${removed.type.replace('_',' ')}!`, 'c-warn');
-      e.appraised = true;
-    } else floatTxt(e.x,e.y,'WRONG BREACH','#ffd48a',10);
-    return;
-  }
-  if (isMag && e.wards.some(w=>w.type==='aether_veil')) {
-    const w = e.wards.find(x=>x.type==='aether_veil'); w.charges--;
-    if (w.charges<=0) e.wards = e.wards.filter(x=>x!==w);
-    SFX.ward(); floatTxt(e.x,e.y,'REFLECTED!','#7fa6ff',11);
-    u.hp = Math.max(1, u.hp - 7);
-    logLine(`${e.name}'s Aether Veil reflects ${sk.name} back on ${u.name} (-7 HP)! Use Veil Breach!`, 'c-bad');
-    return;
-  }
-  if (!isMag && e.wards.some(w=>w.type==='stone_skin')) {
-    const w = e.wards.find(x=>x.type==='stone_skin');
-    if (sk && sk.strip==='stone_skin') {
-      e.wards = e.wards.filter(x=>x!==w);
-      floatTxt(e.x,e.y,'SKIN SHATTERED!','#ffe875',11);
-      logLine(`${u.name}'s ${sk.name} shatters ${e.name}'s Stone Skin!`, 'c-warn');
-    } else {
-      w.charges--; if (w.charges<=0) e.wards = e.wards.filter(x=>x!==w);
-      SFX.ward(); floatTxt(e.x,e.y,'WARDED','#d9d4c7',11);
-      logLine(`${e.name}'s Stone Skin absorbs ${u.name}'s physical strike!`, 'c-dim');
-      return;
-    }
-  }
+  // Gather targets (AoE splashes nearby enemies)
+  const targets = (sk && sk.aoe)
+    ? z.enemies.filter(x => x.id===e.id || Math.hypot(x.x-e.x, x.y-e.y) <= sk.aoe)
+    : [e];
 
-  const statKey = sk ? sk.stat : (d.eff.str>=d.eff.dex?'str':'dex');
-  const stealthBonus = u.stealth ? 3 : 0; u.stealth = false;
-  const chk = rollCheck(u, d.eff[statKey], clamp(8+Math.floor(e.agi/6),6,18), isMag?'magic':'physical', stealthBonus);
-  if (!chk.ok) {
-    floatTxt(e.x,e.y,chk.fumble?'FUMBLE':'MISS','#b3a286',11);
-    logLine(`${u.name} misses ${e.name} (${chk.raw}→${chk.total} ≤ DC ${chk.dc}).`, 'c-dim');
-    return;
-  }
-  const dice = sk ? sk.dice : [1,6], dt = sk ? sk.dt : 'blunt';
-  const base = rollDice(dice[0],dice[1]) + Math.floor(d.eff[statKey]/5) + (sk?(sk.rank-1)*2:0) + (stealthBonus?5:0);
-  const net = Math.max(1, Math.floor((base-e.armor)*dmgMult(dt,e.sp)*(chk.crit?1.5:1)));
-  e.hp -= net; e.flash = 0.2;
-  if (chk.crit) SFX.crit(); else if (isMag) SFX.mag(); else SFX.hit();
-  floatTxt(e.x,e.y,`${chk.crit?'CRIT ':''}-${net}`,chk.crit?'#ffe875':'#ff7a7a',chk.crit?14:12);
-  if (sk && sk.st && rnd(0,99)<42) e.cond[sk.st] = 5;
-  if (sk && sk.healPct) { const h=Math.max(2,Math.floor(net*sk.healPct)); healUnit(u,h,0,0); floatTxt(u.x,u.y,`+${h}`,'#7ce08e',11); }
-  logLine(`${u.name} ${sk?sk.name:'strikes'} ${e.name}: ${chk.raw}→${chk.total} > DC ${chk.dc} · ${net} ${dt}.`, chk.crit?'c-warn':'');
+  const stealthBonus = u.stealth ? 3 : 0;
+  if (!(sk && sk.grantStealth)) u.stealth = false;
+  if (sk && sk.grantStealth) { u.stealth = true; floatTxt(u.x,u.y,'STEALTH','#b8e0ff',10); }
 
-  if (e.hp <= 0) {
-    z.enemies = z.enemies.filter(x=>x.id!==e.id);
-    const coins = rnd(14, 38) + (e.tier==='Boss'?200:0);
-    state.coins += coins; SFX.coin();
-    // Combat XP shared among living party!
-    const shareXp = Math.max(8, Math.floor(e.xp / activeParty().length));
-    const shareEvo = Math.max(4, Math.floor(e.evo / activeParty().length));
-    const pc = state.party[0];
-    pc.xp += shareXp; pc.evoXp += shareEvo;
-    while (pc.xp >= xpReq(pc.level)) {
-      pc.xp -= xpReq(pc.level); pc.level++; pc.statPts += 5;
-      SFX.lv(); toast(`LEVEL ${pc.level}! +5 Stat Pts`);
-      logLine(`${pc.name} reached Level ${pc.level}! (+5 stat points)`, 'c-warn');
+  const statKey = sk ? (sk.stat || (isMag?'int':'str')) : (d.eff.str>=d.eff.dex?'str':'dex');
+  const sts = sk ? (sk.statuses || (sk.st ? [sk.st] : [])) : [];
+
+  for (const tgt of targets) {
+    if (tgt.hp <= 0) continue;
+
+    // MAGIC-CHESS WARD INTERACTIONS!
+    if (isBreach) {
+      SFX.ward();
+      if (!tgt.wards.length) { floatTxt(tgt.x,tgt.y,'NO WARDS','#b3a286',10); continue; }
+      const stripMode = sk.strip || 'all';
+      const idx = stripMode==='all' ? 0 : tgt.wards.findIndex(w=>w.type===stripMode);
+      if (idx >= 0) {
+        const removed = tgt.wards.splice(idx,1)[0];
+        spawnSparks(tgt.x, tgt.y, '#ffe875', 10);
+        floatTxt(tgt.x,tgt.y,`${removed.type==='aether_veil'?'VEIL':'SKIN'} STRIPPED!`,'#ffe875',11);
+        logLine(`${u.name}'s ${sk.name} strips ${tgt.name}'s ${removed.type.replace('_',' ')}!`, 'c-warn', 'combat');
+        tgt.appraised = true;
+      } else {
+        floatTxt(tgt.x,tgt.y,'WRONG BREACH','#ffd48a',10);
+        logLine(`${u.name}'s ${sk.name} targets ${stripMode.replace('_',' ')} — ${tgt.name} has ${tgt.wards.map(w=>w.type.replace('_',' ')).join(', ')}.`, 'c-dim', 'combat');
+      }
+      continue;
     }
-    state.bestiary[e.name] = { sp:e.sp, weak:(SPECIES[e.sp].weak||[]).join(', ')||'None', slain:(state.bestiary[e.name]?.slain||0)+1 };
-    logLine(`Defeated ${e.name}! +${shareXp} XP, +${shareEvo} Evo, +${coins} CP.`, 'c-ok');
-    if (e.id==='overseer') {
-      state.quests.find(q=>q.id==='q_overseer').status='COMPLETED';
-      addInv('scroll_breach',1);
-      recordEvent('CRITICAL','Vault Overseer Destroyed','Party broke the automaton wards and defeated the Overseer.','Earned 200+ CP & Scroll: Veil Breach.');
+    if (isMag && tgt.wards.some(w=>w.type==='aether_veil')) {
+      if (sk && (sk.strip==='aether_veil' || sk.strip==='all')) {
+        tgt.wards = tgt.wards.filter(w=>w.type!=='aether_veil');
+        spawnSparks(tgt.x, tgt.y, '#7fa6ff', 10);
+        floatTxt(tgt.x,tgt.y,'VEIL BROKEN!','#ffe875',11);
+        logLine(`${u.name}'s ${sk.name} breaks ${tgt.name}'s Aether Veil!`, 'c-warn', 'combat');
+      } else {
+        const w = tgt.wards.find(x=>x.type==='aether_veil'); w.charges--;
+        if (w.charges<=0) tgt.wards = tgt.wards.filter(x=>x!==w);
+        SFX.ward(); floatTxt(tgt.x,tgt.y,'REFLECTED!','#7fa6ff',11);
+        u.hp = Math.max(1, u.hp - 7);
+        logLine(`${tgt.name}'s Aether Veil reflects ${sk.name} back on ${u.name} (-7 HP)! Use Veil Breach!`, 'c-bad', 'combat');
+        continue;
+      }
     }
-    renderPartyRail();
+    if (!isMag && tgt.wards.some(w=>w.type==='stone_skin')) {
+      const w = tgt.wards.find(x=>x.type==='stone_skin');
+      if (sk && (sk.strip==='stone_skin' || sk.strip==='all')) {
+        tgt.wards = tgt.wards.filter(x=>x!==w);
+        spawnSparks(tgt.x, tgt.y, '#ffe875', 10);
+        floatTxt(tgt.x,tgt.y,'SKIN SHATTERED!','#ffe875',11);
+        logLine(`${u.name}'s ${sk.name} shatters ${tgt.name}'s Stone Skin!`, 'c-warn', 'combat');
+      } else {
+        w.charges--; if (w.charges<=0) tgt.wards = tgt.wards.filter(x=>x!==w);
+        SFX.ward(); floatTxt(tgt.x,tgt.y,'WARDED','#d9d4c7',11);
+        logLine(`${tgt.name}'s Stone Skin absorbs ${u.name}'s physical strike!`, 'c-dim', 'combat');
+        continue;
+      }
+    }
+
+    const chk = rollCheck(u, d.eff[statKey], clamp(8+Math.floor(tgt.agi/6),6,18), isMag?'magic':'physical', stealthBonus);
+    if (!chk.ok) {
+      floatTxt(tgt.x,tgt.y,chk.fumble?'FUMBLE':'MISS','#b3a286',11);
+      logLine(`${u.name} misses ${tgt.name} (${chk.raw}→${chk.total} ≤ DC ${chk.dc}).`, 'c-dim', 'combat');
+      continue;
+    }
+    const dice = sk ? sk.dice : [1,6], dt = sk ? sk.dt : 'blunt';
+    const base = rollDice(dice[0],dice[1]) + Math.floor(d.eff[statKey]/5) + (sk?(sk.rank-1)*2:0) + (stealthBonus?5:0);
+    const net = Math.max(1, Math.floor((base-tgt.armor)*dmgMult(dt,tgt.sp)*(chk.crit?1.5:1)));
+    tgt.hp -= net; tgt.flash = 0.22;
+    spawnSparks(tgt.x, tgt.y, chk.crit?'#ffe875':col, chk.crit?12:6);
+    if (chk.crit) SFX.crit(); else if (isMag) SFX.mag(); else SFX.hit();
+    floatTxt(tgt.x,tgt.y,`${chk.crit?'CRIT ':''}-${net}`,chk.crit?'#ffe875':'#ff7a7a',chk.crit?14:12);
+    const appliedSt = [];
+    for (const s of sts) if (rnd(0,99)<48) { tgt.cond[s] = 5; appliedSt.push(s); }
+    if (sk && sk.healPct) { const h=Math.max(2,Math.floor(net*sk.healPct)); healUnit(u,h,0,0); floatTxt(u.x,u.y,`+${h}`,'#7ce08e',11); }
+    logLine(`${u.name} ${sk?sk.name:'strikes'} ${tgt.name}: ${chk.raw}→${chk.total} > DC ${chk.dc} · ${net} ${dt}${appliedSt.length?` [${appliedSt.join(',')}]`:''}.`, chk.crit?'c-warn':'', 'combat');
+    killEnemyCheck(tgt, z);
   }
 }
 
@@ -763,8 +1172,8 @@ function recruitCompanion(npc) {
     role:npc.role, x:npc.x, y:npc.y, facing:1, level:state.party[0].level,
     stats:{...npc.stats}, armor:npc.armor, traits:[], blessings:[], equipped:{weapon:null,armor:null,charm:null},
     skills:npc.skills.map(id=>({...SKILL_POOL.find(s=>s.id===id),rank:1,uses:0})),
-    cond:{}, wards:[], stealth:false, ai:npc.role.includes('Mage')||npc.role.includes('Mystic')?'support':'guard',
-    order:null, atkCd:0, flash:0, alive:true, opinion:20, ethos:npc.ethos, quest:npc.quest
+    cond:{}, wards:[], buffs:[], stealth:false, ai:npc.role.includes('Mage')||npc.role.includes('Mystic')?'support':'guard',
+    order:null, atkCd:0, flash:0, lunge:0, alive:true, opinion:20, ethos:npc.ethos, quest:npc.quest
   };
   const d=derived(comp); comp.hp=d.maxHp; comp.mp=d.maxMp; comp.st=d.maxSt;
   state.party.push(comp);
@@ -843,9 +1252,19 @@ function update(dt) {
 
   // Party movement, queued orders & AI scripts
   for (const u of activeParty()) {
-    u.atkCd = Math.max(0, u.atkCd-dt); u.flash = Math.max(0, u.flash-dt);
-    // Gentle regen
-    if (Math.random() < dt*0.8) healUnit(u, 0, 1, 2);
+    u.atkCd = Math.max(0, u.atkCd-dt); u.flash = Math.max(0, u.flash-dt); u.lunge = Math.max(0, (u.lunge||0)-dt);
+    // Tick active buffs
+    if (u.buffs && u.buffs.length) {
+      let regenTick = 0;
+      for (const b of u.buffs) { b.dur -= dt; if (b.regen) regenTick += b.regen; }
+      const before = u.buffs.length;
+      u.buffs = u.buffs.filter(b => b.dur > 0);
+      if (regenTick && Math.random() < dt*0.85) healUnit(u, regenTick, 0, 0);
+      if (u.buffs.length !== before) renderPartyRail();
+    }
+    // Gentle regen + trait HP regen
+    const trRegen = (u.traits||[]).reduce((s,t)=>s+(t.regen||0),0);
+    if (Math.random() < dt*0.8) healUnit(u, trRegen?Math.ceil(trRegen*0.5):0, 1, 2);
     for (const c of Object.keys(u.cond)) {
       u.cond[c]-=dt;
       if ((c==='poison'||c==='burn'||c==='bleed') && Math.random()<dt*0.7) { u.hp=Math.max(0,u.hp-3); floatTxt(u.x,u.y,`-3 ${c}`,'#e070ff',9); }
@@ -930,32 +1349,34 @@ function update(dt) {
 
   // Enemy AI
   for (const e of [...z.enemies]) {
-    e.flash=Math.max(0,e.flash-dt); e.atkCd=Math.max(0,e.atkCd-dt);
+    e.flash=Math.max(0,e.flash-dt); e.atkCd=Math.max(0,e.atkCd-dt); e.lunge=Math.max(0,(e.lunge||0)-dt);
     for (const c of Object.keys(e.cond||{})) {
       e.cond[c]-=dt;
       if ((c==='poison'||c==='burn'||c==='bleed') && Math.random()<dt*0.7) { e.hp-=3; floatTxt(e.x,e.y,`-3 ${c}`,'#e070ff',9); }
       if (e.cond[c]<=0) delete e.cond[c];
     }
-    if (e.hp<=0) { z.enemies=z.enemies.filter(x=>x.id!==e.id); continue; }
+    if (e.hp<=0) { killEnemyCheck(e, z); continue; }
     if (e.cond && e.cond.stun) continue;
     const target = activeParty().filter(u=>!u.stealth).sort((a,b)=>Math.hypot(a.x-e.x,a.y-e.y)-Math.hypot(b.x-e.x,b.y-e.y))[0];
     if (!target) continue;
     const dx=target.x-e.x, dy=target.y-e.y, dist=Math.hypot(dx,dy);
     if (dist < 6.5) {
-      if (!e.seenOnce) { e.seenOnce=true; if (state.autoPause.enemy) { paused=true; logLine(`AUTO-PAUSE: Enemy sighted — ${e.name}!`, 'c-warn'); updateTop(); return; } }
+      if (!e.seenOnce) { e.seenOnce=true; if (state.autoPause.enemy) { paused=true; logLine(`AUTO-PAUSE: Enemy sighted — ${e.name}!`, 'c-warn', 'story'); updateTop(); return; } }
       if (dist > 1.5) {
         const nx=e.x+(dx/dist)*2.3*dt, ny=e.y+(dy/dist)*2.3*dt;
         if (!isBlocked(z,nx,e.y,null)) e.x=nx; if (!isBlocked(z,e.x,ny,null)) e.y=ny;
         e.facing = dx>=0?1:-1;
       } else if (e.atkCd<=0) {
-        e.atkCd = 1.65;
+        e.atkCd = 1.65; e.lunge = 0.16;
         const base = rollDice(e.dmg[0],e.dmg[1]) + Math.floor(e.str/5);
         const net = Math.max(1, Math.floor((base-derived(target).arm)*dmgMult(e.dt,target.sp,target.traits)));
         target.hp=Math.max(0,target.hp-net); target.flash=0.22; SFX.hit();
+        spawnSparks(target.x, target.y, '#ff6b6b', 5);
+        slashes.push({ x:target.x*TILE, y:target.y*TILE, ang:Math.atan2(target.y-e.y,target.x-e.x), col:'#ff7a7a', life:0.16, max:0.16, r:19 });
         floatTxt(target.x,target.y,`-${net}`,'#ff6b6b',12);
-        logLine(`${e.name} hits ${target.name} for ${net} (${e.dt}).`, 'c-bad');
+        logLine(`${e.name} hits ${target.name} for ${net} (${e.dt}).`, 'c-bad', 'combat');
         if (state.autoPause.lowHp && healthPct(target)<30 && healthPct(target)>0 && !target.warnedLow) {
-          target.warnedLow=true; paused=true; logLine(`AUTO-PAUSE: ${target.name} below 30% HP!`, 'c-bad'); updateTop();
+          target.warnedLow=true; paused=true; logLine(`AUTO-PAUSE: ${target.name} below 30% HP!`, 'c-bad', 'story'); updateTop();
         }
         renderPartyRail();
       }
@@ -965,6 +1386,8 @@ function update(dt) {
   // VFX
   for (let i=projs.length-1;i>=0;i--) { projs[i].life-=dt; if (projs[i].life<=0) projs.splice(i,1); }
   for (let i=rings.length-1;i>=0;i--) { const r=rings[i]; r.life-=dt; r.r+=(r.maxR-r.r)*dt*5; if (r.life<=0) rings.splice(i,1); }
+  for (let i=slashes.length-1;i>=0;i--) { slashes[i].life-=dt; if (slashes[i].life<=0) slashes.splice(i,1); }
+  for (let i=sparks.length-1;i>=0;i--) { const p=sparks[i]; p.life-=dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=90*dt; if (p.life<=0) sparks.splice(i,1); }
   for (let i=floats.length-1;i>=0;i--) { floats[i].y-=dt*26; floats[i].life-=dt; if (floats[i].life<=0) floats.splice(i,1); }
   updateTop();
 }
@@ -997,47 +1420,184 @@ function resize() {
 }
 window.addEventListener('resize', resize);
 
-function drawUnitSprite(c, spId, cx, cy, sc, col, acc, facing=1, evolved=false, flash=false) {
-  c.save(); c.translate(cx, cy);
-  c.fillStyle='rgba(0,0,0,0.38)'; c.beginPath(); c.ellipse(0,11*sc,10*sc,4*sc,0,0,Math.PI*2); c.fill();
+function drawUnitSprite(c, spId, cx, cy, sc, col, acc, facing=1, evolved=false, flash=false, opt=null) {
+  const bob = opt && opt.bob ? Math.sin(animT*3.8 + (opt.phase||0))*1.4*sc : 0;
+  const lungeX = opt && opt.lunge ? facing * Math.sin(Math.min(1, opt.lunge/0.16)*Math.PI) * 7 * sc : 0;
+  const roleId = (opt && opt.id) || '';
+  c.save(); c.translate(cx + lungeX, cy);
+  // Ground contact shadow
+  c.fillStyle='rgba(0,0,0,0.42)';
+  c.beginPath(); c.ellipse(0, 11*sc, 10.5*sc, 4.2*sc, 0, 0, Math.PI*2); c.fill();
+  c.translate(0, bob);
   c.scale(facing*(evolved?1.15:1), evolved?1.15:1);
   const f = flash ? '#fff' : col;
   c.strokeStyle='#120e0b'; c.lineWidth=1.4;
+
+  // Back cape / aura for evolved or casters
+  if (evolved) {
+    c.save(); c.globalAlpha=0.22; c.fillStyle=acc;
+    c.beginPath(); c.ellipse(0, 2*sc, 12*sc, 13*sc, 0, 0, Math.PI*2); c.fill(); c.restore();
+  }
+
   if (spId==='slime') {
-    c.fillStyle=f; c.beginPath(); c.moveTo(-10*sc,10*sc); c.quadraticCurveTo(-11*sc,-8*sc,0,-9*sc); c.quadraticCurveTo(11*sc,-8*sc,10*sc,10*sc); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle=acc; c.fillRect(-4*sc,-3*sc,4*sc,4*sc);
+    c.fillStyle=f;
+    c.beginPath(); c.moveTo(-10*sc,10*sc); c.quadraticCurveTo(-12*sc,-8*sc,0,-9*sc); c.quadraticCurveTo(12*sc,-8*sc,10*sc,10*sc); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle='rgba(255,255,255,0.28)'; c.beginPath(); c.ellipse(-3*sc,-4*sc,3*sc,1.8*sc,-0.4,0,Math.PI*2); c.fill();
+    c.fillStyle=acc; c.beginPath(); c.arc(0,2*sc,3.2*sc,0,Math.PI*2); c.fill();
+    c.fillStyle='#120e0b'; c.fillRect(2*sc,-1*sc,1.8*sc,2.2*sc); c.fillRect(-3.8*sc,-1*sc,1.8*sc,2.2*sc);
   } else if (spId==='golem') {
-    c.fillStyle=f; c.fillRect(-9*sc,-5*sc,18*sc,15*sc); c.strokeRect(-9*sc,-5*sc,18*sc,15*sc);
-    c.fillRect(-6*sc,-12*sc,12*sc,8*sc); c.strokeRect(-6*sc,-12*sc,12*sc,8*sc);
-    c.fillStyle=acc; c.fillRect(-3*sc,0,6*sc,5*sc);
+    // Runic shoulder pauldrons & core
+    c.fillStyle=f;
+    c.fillRect(-10*sc,-6*sc,20*sc,15*sc); c.strokeRect(-10*sc,-6*sc,20*sc,15*sc);
+    c.fillRect(-13*sc,-7*sc,5*sc,8*sc); c.strokeRect(-13*sc,-7*sc,5*sc,8*sc);
+    c.fillRect(8*sc,-7*sc,5*sc,8*sc); c.strokeRect(8*sc,-7*sc,5*sc,8*sc);
+    c.fillRect(-6*sc,-13*sc,12*sc,8*sc); c.strokeRect(-6*sc,-13*sc,12*sc,8*sc);
+    c.fillStyle=acc;
+    c.fillRect(-3*sc,-1*sc,6*sc,5*sc);
+    c.fillRect(-3*sc,-10*sc,2*sc,2*sc); c.fillRect(1*sc,-10*sc,2*sc,2*sc);
+    if (roleId==='rec_korr') { c.fillStyle='#7af0e2'; c.fillRect(-11.5*sc,-5*sc,2*sc,4*sc); c.fillRect(9.5*sc,-5*sc,2*sc,4*sc); }
   } else if (spId==='spider') {
-    c.strokeStyle=f; c.lineWidth=2*sc;
-    for (let i=-1;i<=1;i++) { c.beginPath(); c.moveTo(-4*sc,2*sc); c.lineTo(-12*sc,i*6*sc); c.stroke(); c.beginPath(); c.moveTo(4*sc,2*sc); c.lineTo(12*sc,i*6*sc); c.stroke(); }
-    c.strokeStyle='#120e0b'; c.lineWidth=1.4; c.fillStyle=f; c.beginPath(); c.arc(0,1*sc,7*sc,0,Math.PI*2); c.fill(); c.stroke();
-    c.fillStyle=acc; c.fillRect(2*sc,-2*sc,2.5*sc,2.5*sc);
+    c.strokeStyle=f; c.lineWidth=2.1*sc;
+    for (let i=-1;i<=1;i++) {
+      c.beginPath(); c.moveTo(-4*sc,2*sc); c.lineTo(-9*sc,(i*5-3)*sc); c.lineTo(-13*sc,(i*6+2)*sc); c.stroke();
+      c.beginPath(); c.moveTo(4*sc,2*sc); c.lineTo(9*sc,(i*5-3)*sc); c.lineTo(13*sc,(i*6+2)*sc); c.stroke();
+    }
+    c.strokeStyle='#120e0b'; c.lineWidth=1.4; c.fillStyle=f;
+    c.beginPath(); c.ellipse(-3*sc,4*sc,6*sc,5*sc,0,0,Math.PI*2); c.fill(); c.stroke();
+    c.beginPath(); c.arc(2*sc,0,5.2*sc,0,Math.PI*2); c.fill(); c.stroke();
+    c.fillStyle=acc; c.fillRect(3*sc,-2*sc,2*sc,2*sc); c.fillRect(0,-2*sc,1.6*sc,1.6*sc);
   } else if (spId==='wolf'||spId==='werewolf') {
-    c.fillStyle=f; c.fillRect(-7*sc,-3*sc,14*sc,10*sc); c.strokeRect(-7*sc,-3*sc,14*sc,10*sc);
-    c.beginPath(); c.arc(5*sc,-6*sc,5.5*sc,0,Math.PI*2); c.fill(); c.stroke();
-    c.fillStyle='#ffe875'; c.fillRect(6*sc,-7*sc,2*sc,2*sc);
+    c.fillStyle=f; c.fillRect(-8*sc,-3*sc,15*sc,10*sc); c.strokeRect(-8*sc,-3*sc,15*sc,10*sc);
+    c.beginPath(); c.moveTo(-8*sc,1*sc); c.lineTo(-14*sc,-3*sc); c.lineTo(-11*sc,4*sc); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.arc(5*sc,-6*sc,5.6*sc,0,Math.PI*2); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(2*sc,-10*sc); c.lineTo(4*sc,-15*sc); c.lineTo(6*sc,-10*sc); c.fill(); c.stroke();
+    c.fillStyle='#ffe875'; c.fillRect(6*sc,-7.5*sc,2.2*sc,2*sc);
   } else if (spId==='mold') {
-    c.fillStyle='#d4c9a3'; c.fillRect(-4*sc,2*sc,8*sc,8*sc); c.strokeRect(-4*sc,2*sc,8*sc,8*sc);
-    c.fillStyle=f; c.beginPath(); c.ellipse(0,1*sc,11*sc,7*sc,0,Math.PI,0); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle=acc; c.fillRect(-4*sc,-4*sc,3*sc,3*sc); c.fillRect(3*sc,-3*sc,3*sc,3*sc);
+    c.fillStyle='#d4c9a3'; c.fillRect(-4.5*sc,2*sc,9*sc,8.5*sc); c.strokeRect(-4.5*sc,2*sc,9*sc,8.5*sc);
+    c.fillStyle=f; c.beginPath(); c.ellipse(0,1.5*sc,11.5*sc,7.5*sc,0,Math.PI,0); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle=acc; c.beginPath(); c.arc(-4*sc,-3.5*sc,1.9*sc,0,Math.PI*2); c.arc(3.5*sc,-2.5*sc,1.6*sc,0,Math.PI*2); c.fill();
   } else {
-    c.fillStyle=f; c.fillRect(-5*sc,-2*sc,10*sc,11*sc); c.strokeRect(-5*sc,-2*sc,10*sc,11*sc);
+    // Wings behind torso
+    if (spId==='harpy'||spId==='dragonkin'||spId==='vampire'||spId==='parasite') {
+      c.fillStyle=acc; c.globalAlpha=0.85;
+      c.beginPath(); c.moveTo(-3*sc,-2*sc); c.lineTo(-14*sc,-7*sc); c.lineTo(-11*sc,4*sc); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(3*sc,-2*sc); c.lineTo(14*sc,-7*sc); c.lineTo(11*sc,4*sc); c.closePath(); c.fill(); c.stroke();
+      c.globalAlpha=1;
+    }
+    // Legs / boots
+    c.fillStyle='#241c16'; c.fillRect(-4*sc,7*sc,3.2*sc,4*sc); c.fillRect(1*sc,7*sc,3.2*sc,4*sc);
+    // Cloak/torso
+    c.fillStyle=f; c.beginPath(); c.roundRect ? c.roundRect(-5.5*sc,-3*sc,11*sc,11*sc,2*sc) : c.rect(-5.5*sc,-3*sc,11*sc,11*sc); c.fill(); c.stroke();
+    c.fillStyle=acc; c.fillRect(-5*sc,2*sc,10*sc,2*sc);
+    // Head
     c.fillStyle=(spId==='human'||spId==='elf'||spId==='halfelf'||spId==='dwarf'||spId==='harpy')?'#f0d5be':spId==='vampire'?'#e8dfe2':f;
-    c.beginPath(); c.arc(0,-7*sc,5.2*sc,0,Math.PI*2); c.fill(); c.stroke();
-    if (spId==='demonkin'||spId==='dragonkin'||spId==='kobold') { c.fillStyle=acc; c.fillRect(-5*sc,-14*sc,3*sc,5*sc); c.fillRect(2*sc,-14*sc,3*sc,5*sc); }
-    if (spId==='harpy'||spId==='dragonkin'||spId==='vampire'||spId==='parasite') { c.fillStyle=acc; c.globalAlpha=0.8; c.fillRect(-13*sc,-4*sc,8*sc,6*sc); c.fillRect(5*sc,-4*sc,8*sc,6*sc); c.globalAlpha=1; }
-    c.fillStyle='#14110e'; c.fillRect(1*sc,-7*sc,1.8*sc,2*sc); c.fillRect(-3*sc,-7*sc,1.8*sc,2*sc);
+    c.beginPath(); c.arc(0,-8*sc,5.3*sc,0,Math.PI*2); c.fill(); c.stroke();
+    // Hair / horns / hood
+    if (spId==='demonkin'||spId==='dragonkin'||spId==='kobold') {
+      c.fillStyle=acc;
+      c.beginPath(); c.moveTo(-4*sc,-11*sc); c.lineTo(-6.5*sc,-16*sc); c.lineTo(-1.5*sc,-12*sc); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(4*sc,-11*sc); c.lineTo(6.5*sc,-16*sc); c.lineTo(1.5*sc,-12*sc); c.fill(); c.stroke();
+    } else if (roleId==='rec_sera') {
+      c.fillStyle='#3b6132'; c.beginPath(); c.arc(0,-9*sc,5.8*sc,Math.PI,0); c.closePath(); c.fill(); c.stroke();
+    } else if (spId==='elf'||spId==='halfelf') {
+      c.fillStyle=acc; c.beginPath(); c.arc(0,-10*sc,5.2*sc,Math.PI,0); c.fill();
+    }
+    // Eyes
+    c.fillStyle='#14110e'; c.fillRect(1*sc,-8.2*sc,1.8*sc,2*sc); c.fillRect(-3*sc,-8.2*sc,1.8*sc,2*sc);
+
+    // Distinct companion / archetype gear silhouettes!
+    if (roleId==='rec_torin') {
+      // Kite shield + sword
+      c.fillStyle='#8a9db0'; c.strokeStyle='#1b2229'; c.beginPath(); c.moveTo(-11*sc,-2*sc); c.lineTo(-5*sc,-2*sc); c.lineTo(-5*sc,6*sc); c.lineTo(-8*sc,9*sc); c.lineTo(-11*sc,6*sc); c.closePath(); c.fill(); c.stroke();
+      c.strokeStyle='#e8eff7'; c.lineWidth=2*sc; c.beginPath(); c.moveTo(7*sc,4*sc); c.lineTo(12*sc,-8*sc); c.stroke();
+    } else if (roleId==='rec_sera') {
+      // Twin daggers
+      c.strokeStyle='#d9f2b8'; c.lineWidth=1.8*sc;
+      c.beginPath(); c.moveTo(6*sc,2*sc); c.lineTo(11*sc,-3*sc); c.stroke();
+      c.beginPath(); c.moveTo(-6*sc,2*sc); c.lineTo(-11*sc,-2*sc); c.stroke();
+    } else if (roleId==='rec_lirael') {
+      // Glowing aether staff
+      c.strokeStyle='#8c6742'; c.lineWidth=2*sc; c.beginPath(); c.moveTo(8*sc,9*sc); c.lineTo(9*sc,-12*sc); c.stroke();
+      c.fillStyle='#8be3ff'; c.beginPath(); c.arc(9*sc,-13*sc,3*sc,0,Math.PI*2); c.fill();
+    } else if (roleId==='rec_brakk') {
+      // Marsh mystic totem
+      c.strokeStyle='#6e5438'; c.lineWidth=2.2*sc; c.beginPath(); c.moveTo(8*sc,9*sc); c.lineTo(8*sc,-10*sc); c.stroke();
+      c.fillStyle='#d9d479'; c.fillRect(6*sc,-13*sc,4*sc,4*sc);
+    } else if (roleId==='rec_vex') {
+      // Ember blade
+      c.strokeStyle='#ffba66'; c.lineWidth=2.2*sc; c.beginPath(); c.moveTo(6*sc,4*sc); c.lineTo(13*sc,-9*sc); c.stroke();
+    }
   }
   c.restore();
+}
+
+function hash2(x, y) {
+  let n = (x * 374761393 + y * 668265263) ^ 0x5bd1e995;
+  n = (n ^ (n >> 13)) * 1274126177;
+  return ((n ^ (n >> 16)) >>> 0) / 4294967295;
+}
+
+function drawWardOrbit(c, wx, wy, wards, t) {
+  if (!wards || !wards.length) return;
+  const hasV = wards.some(w => w.type==='aether_veil');
+  const hasS = wards.some(w => w.type==='stone_skin');
+  if (hasV) {
+    c.strokeStyle='rgba(127,166,255,0.85)'; c.lineWidth=2;
+    c.beginPath(); c.arc(wx, wy, 19+Math.sin(t*4.5)*1.6, 0, Math.PI*2); c.stroke();
+    const ang = t*2.4;
+    c.fillStyle='#9cc4ff'; c.font='bold 8px monospace'; c.textAlign='center';
+    c.fillText('AV', wx+Math.cos(ang)*21, wy+Math.sin(ang)*21+3);
+  }
+  if (hasS) {
+    c.strokeStyle='rgba(220,210,190,0.88)'; c.lineWidth=2;
+    c.setLineDash([5,3]);
+    c.beginPath(); c.arc(wx, wy, 16, t*0.8, t*0.8+Math.PI*2); c.stroke();
+    c.setLineDash([]);
+    const ang = -t*1.9 + 1.5;
+    c.fillStyle='#f2ead9'; c.font='bold 8px monospace'; c.textAlign='center';
+    c.fillText('SS', wx+Math.cos(ang)*17, wy+Math.sin(ang)*17+3);
+  }
+}
+
+function renderMinimap(z) {
+  const mcv = document.getElementById('minimap-canvas');
+  if (!mcv || !z) return;
+  const mc = mcv.getContext('2d');
+  const mw = mcv.width, mh = mcv.height;
+  mc.fillStyle = '#0c0a08'; mc.fillRect(0, 0, mw, mh);
+  const sx = mw / z.w, sy = mh / z.h;
+  for (let y=0;y<z.h;y++) for (let x=0;x<z.w;x++) {
+    const t = z.tiles[y*z.w+x];
+    mc.fillStyle = t===1?'#6a5a48':t===2?'#2c6f96':t===3?'#466e3b':t===4?'#474039':t===5?'#7d5838':t===6?'#f0c45c':t===7?'#8a755b':t===8?'#ffe68f':'#352f29';
+    mc.fillRect(Math.floor(x*sx), Math.floor(y*sy), Math.ceil(sx), Math.ceil(sy));
+  }
+  // Detected traps
+  mc.fillStyle = '#ff9466';
+  for (const tr of z.traps) if (tr.found && !tr.disarmed) mc.fillRect(tr.x*sx-2, tr.y*sy-2, 4, 4);
+  // Chests
+  mc.fillStyle = '#c48e3b';
+  for (const ch of z.chests) if (!ch.opened) mc.fillRect(ch.x*sx-1.5, ch.y*sy-1.5, 3, 3);
+  // NPCs
+  mc.fillStyle = '#ffe875';
+  for (const n of z.npcs) { mc.beginPath(); mc.arc(n.x*sx, n.y*sy, 2.2, 0, Math.PI*2); mc.fill(); }
+  // Enemies
+  mc.fillStyle = '#ff4d4d';
+  for (const e of z.enemies) { mc.beginPath(); mc.arc(e.x*sx, e.y*sy, e.tier==='Boss'?3.2:2.2, 0, Math.PI*2); mc.fill(); }
+  // Party
+  mc.fillStyle = '#7ce08e';
+  for (const u of activeParty()) { mc.beginPath(); mc.arc(u.x*sx, u.y*sy, u.isPC?3:2.1, 0, Math.PI*2); mc.fill(); }
+}
+
+function getZoneLights(z) {
+  if (z.id === 'vault') return [[4.5,8.5],[10.5,8.5],[16.5,8.5],[22.5,8.5],[13.5,15.5],[25.5,10.5]];
+  return [[7.5,5.5],[13.5,15.5],[18.5,12.5],[29.5,5.5],[15.5,21.5],[25.5,17.5],[3.5,12.5]];
 }
 
 function render(now) {
   const dt = Math.min(0.05, (now-lastT)/1000); lastT=now;
   update(dt);
-  const vw=cv.width/Math.min(window.devicePixelRatio||1,2), vh=cv.height/Math.min(window.devicePixelRatio||1,2);
+  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  const vw=cv.width/dpr, vh=cv.height/dpr;
   ctx.clearRect(0,0,vw,vh);
   if (!state) { requestAnimationFrame(render); return; }
 
@@ -1048,81 +1608,188 @@ function render(now) {
   const oy = clamp(camY, 0, Math.max(0, z.h*TILE-vh));
 
   ctx.save(); ctx.translate(-Math.floor(ox), -Math.floor(oy));
-  // Tiles
+  // Rich procedural tiles
   for (let y=0;y<z.h;y++) for (let x=0;x<z.w;x++) {
-    const t=z.tiles[y*z.w+x], sx=x*TILE, sy=y*TILE;
-    if (t===0) ctx.fillStyle=(x+y)%2?'#363029':'#322c26';
-    else if (t===1) ctx.fillStyle='#5c4f41';
-    else if (t===2) ctx.fillStyle='#245573';
-    else if (t===3) ctx.fillStyle='#3d5c35';
-    else if (t===4) ctx.fillStyle=(x+y)%2?'#524a42':'#4c453d';
-    else if (t===5) ctx.fillStyle='#6e4f34';
-    else if (t===6) ctx.fillStyle='#b8964c';
-    else if (t===7) ctx.fillStyle='#78654e';
-    else if (t===8) ctx.fillStyle='#8c7d5e';
-    ctx.fillRect(sx,sy,TILE,TILE);
-    if (t===1) { ctx.fillStyle='#7a6a57'; ctx.fillRect(sx,sy,TILE,10); ctx.fillStyle='#26201a'; ctx.fillRect(sx,sy+32,TILE,10); }
-    if (t===6) { ctx.fillStyle='#211a12'; ctx.fillRect(sx+8,sy+8,26,26); ctx.fillStyle='#e0b354'; ctx.font='bold 11px monospace'; ctx.textAlign='center'; ctx.fillText('⇄',sx+21,sy+25); }
-    if (t===8) { ctx.fillStyle='#ffe285'; ctx.beginPath(); ctx.arc(sx+21,sy+21,10,0,Math.PI*2); ctx.fill(); }
-    ctx.strokeStyle='rgba(0,0,0,0.14)'; ctx.strokeRect(sx,sy,TILE,TILE);
+    const t=z.tiles[y*z.w+x], sx=x*TILE, sy=y*TILE, h=hash2(x,y);
+    if (t===0) {
+      ctx.fillStyle=(x+y)%2?'#363029':'#312b25'; ctx.fillRect(sx,sy,TILE,TILE);
+      // Mortar & subtle stone cracks/moss
+      ctx.strokeStyle='rgba(0,0,0,0.22)'; ctx.strokeRect(sx+1,sy+1,TILE-2,TILE-2);
+      if (h > 0.72) { ctx.strokeStyle='rgba(0,0,0,0.26)'; ctx.beginPath(); ctx.moveTo(sx+8,sy+12); ctx.lineTo(sx+18,sy+20); ctx.lineTo(sx+14,sy+30); ctx.stroke(); }
+      if (h < 0.16 && z.id==='vault') { ctx.fillStyle='rgba(74,110,62,0.28)'; ctx.fillRect(sx+2,sy+2,11,8); }
+    } else if (t===1) {
+      ctx.fillStyle='#5c4f41'; ctx.fillRect(sx,sy,TILE,TILE);
+      ctx.fillStyle='#7e6e5a'; ctx.fillRect(sx,sy,TILE,10);
+      ctx.fillStyle='#6b5c4b'; ctx.fillRect(sx+2,sy+12,TILE-4,16);
+      ctx.fillStyle='#241e18'; ctx.fillRect(sx,sy+31,TILE,11);
+      ctx.strokeStyle='rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.moveTo(sx+21,sy+10); ctx.lineTo(sx+21,sy+31); ctx.stroke();
+      if (h > 0.78) { ctx.fillStyle='rgba(190,170,130,0.12)'; ctx.fillRect(sx+4,sy+3,14,4); }
+    } else if (t===2) {
+      ctx.fillStyle='#1f4f6e'; ctx.fillRect(sx,sy,TILE,TILE);
+      // Animated water shimmer
+      const wave = Math.sin(animT*2.2 + x*0.9 + y*0.5);
+      ctx.fillStyle=`rgba(110,195,235,${0.16 + wave*0.07})`;
+      ctx.fillRect(sx+4+wave*3, sy+12, 18, 3);
+      ctx.fillRect(sx+14-wave*3, sy+28, 16, 3);
+      // Foam edge against non-water above
+      if (y>0 && z.tiles[(y-1)*z.w+x]!==2) { ctx.fillStyle='rgba(210,240,255,0.28)'; ctx.fillRect(sx,sy,TILE,4); }
+    } else if (t===3) {
+      ctx.fillStyle=(x+y)%2?'#3d5e35':'#385630'; ctx.fillRect(sx,sy,TILE,TILE);
+      ctx.fillStyle='rgba(110,165,85,0.22)'; ctx.fillRect(sx+6,sy+10,3,6); ctx.fillRect(sx+28,sy+24,3,5);
+      if (h > 0.7) { ctx.fillStyle=h>0.85?'#ffe680':'#f7b2c4'; ctx.fillRect(sx+Math.floor(h*28)+6,sy+Math.floor((h*17)%28)+6,3,3); }
+    } else if (t===4) {
+      ctx.fillStyle=(x+y)%2?'#524a42':'#4b443d'; ctx.fillRect(sx,sy,TILE,TILE);
+      ctx.strokeStyle='rgba(0,0,0,0.16)';
+      ctx.strokeRect(sx+2,sy+2,18,18); ctx.strokeRect(sx+22,sy+2,18,18);
+      ctx.strokeRect(sx+2,sy+22,18,18); ctx.strokeRect(sx+22,sy+22,18,18);
+    } else if (t===5) {
+      ctx.fillStyle='#6e4f34'; ctx.fillRect(sx,sy,TILE,TILE);
+      ctx.strokeStyle='rgba(30,18,10,0.34)';
+      for (let py=8; py<TILE; py+=10) { ctx.beginPath(); ctx.moveTo(sx,sy+py); ctx.lineTo(sx+TILE,sy+py); ctx.stroke(); }
+      if (z.id==='velmora' && y>=22) { ctx.fillStyle='#3b2718'; ctx.fillRect(sx+2,sy+TILE-6,6,6); ctx.fillRect(sx+TILE-8,sy+TILE-6,6,6); }
+    } else if (t===6) {
+      ctx.fillStyle='#8c723a'; ctx.fillRect(sx,sy,TILE,TILE);
+      ctx.fillStyle='#211a12'; ctx.fillRect(sx+5,sy+5,TILE-10,TILE-10);
+      for (let i=0;i<4;i++) { ctx.fillStyle='#b8964c'; ctx.fillRect(sx+8, sy+8+i*6.5, TILE-16, 4); }
+      // Drifting exit mote
+      const my = ((animT*18 + h*30) % 24);
+      ctx.fillStyle='rgba(255,228,120,0.75)'; ctx.beginPath(); ctx.arc(sx+21+Math.sin(animT*3+x)*5, sy+30-my, 2.2, 0, Math.PI*2); ctx.fill();
+    } else if (t===7) {
+      ctx.fillStyle='#78654e'; ctx.fillRect(sx,sy,TILE,TILE);
+      ctx.fillStyle='rgba(255,235,200,0.06)'; ctx.fillRect(sx+3,sy+3,TILE-6,TILE-6);
+      if (y>0 && z.tiles[(y-1)*z.w+x]!==7) { ctx.fillStyle='#4a3d2f'; ctx.fillRect(sx,sy,TILE,3); }
+      if (y<z.h-1 && z.tiles[(y+1)*z.w+x]!==7) { ctx.fillStyle='#4a3d2f'; ctx.fillRect(sx,sy+TILE-3,TILE,3); }
+    } else if (t===8) {
+      ctx.fillStyle='#6e4f34'; ctx.fillRect(sx,sy,TILE,TILE);
+      ctx.save(); ctx.translate(sx+21, sy+21); ctx.rotate(animT*0.7);
+      ctx.strokeStyle='#ffe285'; ctx.lineWidth=1.8; ctx.beginPath(); ctx.arc(0,0,15,0,Math.PI*2); ctx.stroke();
+      ctx.strokeRect(-10,-10,20,20);
+      ctx.restore();
+      ctx.fillStyle=`rgba(255,232,140,${0.65+Math.sin(animT*3)*0.2})`;
+      ctx.beginPath(); ctx.arc(sx+21,sy+21,7,0,Math.PI*2); ctx.fill();
+    }
+  }
+
+  // Velmora market awnings & decorative district silhouettes
+  if (z.id === 'velmora') {
+    const stalls = [[12,15,'#9c3b3b'],[14,15,'#3b6e8c'],[12,18,'#8c6e2f']];
+    for (const [bx,by,col] of stalls) {
+      ctx.fillStyle=col; ctx.fillRect(bx*TILE+2, by*TILE+2, TILE-4, 14);
+      ctx.strokeStyle='#1f160e'; ctx.strokeRect(bx*TILE+2, by*TILE+2, TILE-4, 14);
+    }
   }
 
   // Traps & Chests
   for (const tr of z.traps) if (tr.found && !tr.disarmed) {
-    ctx.strokeStyle='#ff7847'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(tr.x*TILE, tr.y*TILE, 14, 0, Math.PI*2); ctx.stroke();
-    ctx.fillStyle='#ff9466'; ctx.font='bold 10px monospace'; ctx.textAlign='center'; ctx.fillText('!', tr.x*TILE, tr.y*TILE+4);
+    const tx=tr.x*TILE, ty=tr.y*TILE;
+    ctx.strokeStyle='#ff7847'; ctx.lineWidth=2;
+    if (tr.kind.includes('Acid')) {
+      ctx.fillStyle='rgba(150,240,40,0.28)'; ctx.beginPath(); ctx.arc(tx,ty,13,0,Math.PI*2); ctx.fill();
+    } else {
+      ctx.fillStyle='rgba(30,24,20,0.7)'; ctx.fillRect(tx-11,ty-11,22,22);
+      ctx.strokeStyle='#a89882'; for (let i=-6;i<=6;i+=6) { ctx.beginPath(); ctx.moveTo(tx+i,ty-10); ctx.lineTo(tx+i,ty+10); ctx.stroke(); }
+    }
+    ctx.strokeStyle='#ff7847'; ctx.beginPath(); ctx.arc(tx, ty, 14+Math.sin(animT*5)*1.2, 0, Math.PI*2); ctx.stroke();
+    ctx.fillStyle='#ff9466'; ctx.font='bold 10px monospace'; ctx.textAlign='center'; ctx.fillText('!', tx, ty+4);
   }
   for (const ch of z.chests) {
+    const cx=ch.x*TILE, cy=ch.y*TILE;
+    ctx.fillStyle='rgba(0,0,0,0.35)'; ctx.fillRect(cx-11,cy+5,22,5);
     ctx.fillStyle = ch.opened ? '#3b3025' : (ch.locked?'#996626':'#c48e3b');
-    ctx.fillRect(ch.x*TILE-11, ch.y*TILE-8, 22, 16);
-    ctx.strokeStyle = ch.opened ? '#574835' : '#ffe082'; ctx.strokeRect(ch.x*TILE-11, ch.y*TILE-8, 22, 16);
+    ctx.fillRect(cx-12, cy-8, 24, 16);
+    ctx.fillStyle = ch.opened ? '#241d17' : '#d9a441';
+    ctx.fillRect(cx-12, cy-8, 24, 6);
+    ctx.strokeStyle = ch.opened ? '#574835' : '#ffe082'; ctx.lineWidth=1.4; ctx.strokeRect(cx-12, cy-8, 24, 16);
+    if (!ch.opened) { ctx.fillStyle='#ffe899'; ctx.fillRect(cx-2, cy-1, 4, 4); }
+  }
+
+  // Flickering wall torches / lanterns
+  const lights = getZoneLights(z);
+  for (let i=0;i<lights.length;i++) {
+    const [lx,ly] = lights[i], px=lx*TILE, py=ly*TILE;
+    const flick = Math.sin(animT*9 + i*2.3)*0.08 + Math.cos(animT*13 + i)*0.04;
+    const rad = (z.id==='vault'?105:85) * (1 + flick);
+    const grd = ctx.createRadialGradient(px,py,3,px,py,rad);
+    grd.addColorStop(0, `rgba(255,195,95,${0.26+flick*0.4})`);
+    grd.addColorStop(1, 'rgba(255,150,50,0)');
+    ctx.fillStyle=grd; ctx.beginPath(); ctx.arc(px,py,rad,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#3b2d20'; ctx.fillRect(px-2,py-2,4,8);
+    ctx.fillStyle='#ffca55'; ctx.beginPath(); ctx.arc(px,py-4+flick*6,3,0,Math.PI*2); ctx.fill();
   }
 
   // Queued Order Lines (visible especially when PAUSED!)
-  ctx.setLineDash([4,4]); ctx.lineWidth=1.5;
+  ctx.setLineDash([4,4]); ctx.lineWidth=1.6;
   for (const u of activeParty()) if (u.order) {
     let tx=u.order.x, ty=u.order.y, col='#7ce08e';
     if (u.order.targetId) { const en=z.enemies.find(x=>x.id===u.order.targetId); if (en) { tx=en.x; ty=en.y; col=u.order.type==='skill'?'#7fa6ff':'#ff9466'; } }
-    if (tx!=null) { ctx.strokeStyle=col; ctx.beginPath(); ctx.moveTo(u.x*TILE,u.y*TILE); ctx.lineTo(tx*TILE,ty*TILE); ctx.stroke(); }
+    if (tx!=null) {
+      ctx.strokeStyle=col; ctx.beginPath(); ctx.moveTo(u.x*TILE,u.y*TILE); ctx.lineTo(tx*TILE,ty*TILE); ctx.stroke();
+      ctx.beginPath(); ctx.arc(tx*TILE,ty*TILE,4,0,Math.PI*2); ctx.stroke();
+    }
   }
   ctx.setLineDash([]);
 
   // NPCs
-  for (const n of z.npcs) {
-    drawUnitSprite(ctx, n.sp, n.x*TILE, n.y*TILE, 1, n.color, n.accent, 1, false, false);
+  for (let i=0;i<z.npcs.length;i++) {
+    const n = z.npcs[i];
+    drawUnitSprite(ctx, n.sp, n.x*TILE, n.y*TILE, 1, n.color, n.accent, 1, false, false, {bob:true, phase:i*1.3, id:n.id});
     ctx.font='bold 10px sans-serif'; ctx.textAlign='center';
-    ctx.fillStyle=n.recruit?'#9cf5b0':'#ffe899'; ctx.fillText(n.name, n.x*TILE, n.y*TILE-16);
+    ctx.fillStyle='rgba(0,0,0,0.75)'; ctx.fillText(n.name, n.x*TILE+1, n.y*TILE-17);
+    ctx.fillStyle=n.recruit?'#9cf5b0':'#ffe899'; ctx.fillText(n.name, n.x*TILE, n.y*TILE-18);
   }
 
-  // Enemies + Ward rings!
-  for (const e of z.enemies) {
-    if (e.wards.length) {
-      ctx.strokeStyle = e.wards.some(w=>w.type==='aether_veil')?'#7fa6ff':'#d4cab8';
-      ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(e.x*TILE,e.y*TILE,18+Math.sin(animT*5)*1.5,0,Math.PI*2); ctx.stroke();
-    }
-    drawUnitSprite(ctx, e.sp, e.x*TILE, e.y*TILE, e.tier==='Boss'?1.35:1, e.sp==='golem'?'#5c6363':e.sp==='slime'?'#42b3c9':e.sp==='goblin'?'#589443':e.sp==='spider'?'#3b3540':'#946a4d', '#ffd36b', e.facing, e.tier==='Boss', e.flash>0);
+  // Enemies + Orbiting Ward Sigils!
+  for (let i=0;i<z.enemies.length;i++) {
+    const e = z.enemies[i];
+    drawWardOrbit(ctx, e.x*TILE, e.y*TILE, e.wards, animT);
+    const eCol = e.sp==='golem'?'#5c6363':e.sp==='slime'?'#42b3c9':e.sp==='goblin'?'#589443':e.sp==='spider'?'#3b3540':'#946a4d';
+    drawUnitSprite(ctx, e.sp, e.x*TILE, e.y*TILE, e.tier==='Boss'?1.35:1, eCol, '#ffd36b', e.facing, e.tier==='Boss', e.flash>0, {bob:true, phase:i*2.1, lunge:e.lunge});
     const bw = e.tier==='Boss'?44:30;
-    ctx.fillStyle='rgba(0,0,0,0.7)'; ctx.fillRect(e.x*TILE-bw/2, e.y*TILE-24, bw, 4);
-    ctx.fillStyle='#e04f4f'; ctx.fillRect(e.x*TILE-bw/2, e.y*TILE-24, bw*clamp(e.hp/e.maxHp,0,1), 4);
+    ctx.fillStyle='rgba(0,0,0,0.75)'; ctx.fillRect(e.x*TILE-bw/2, e.y*TILE-25, bw, 4);
+    ctx.fillStyle='#e04f4f'; ctx.fillRect(e.x*TILE-bw/2, e.y*TILE-25, bw*clamp(e.hp/e.maxHp,0,1), 4);
     if (e.appraised || e.tier==='Boss') {
-      ctx.font='bold 10px sans-serif'; ctx.textAlign='center'; ctx.fillStyle='#ffe899';
-      ctx.fillText(e.name + (e.wards.length?` [${e.wards.map(w=>w.type==='aether_veil'?'V':'S').join('')}]`:''), e.x*TILE, e.y*TILE-28);
+      ctx.font='bold 10px sans-serif'; ctx.textAlign='center'; ctx.fillStyle='rgba(0,0,0,0.8)';
+      const lbl = e.name + (e.wards.length?` [${e.wards.map(w=>w.type==='aether_veil'?'AV':'SS').join('/')}]`:'');
+      ctx.fillText(lbl, e.x*TILE+1, e.y*TILE-29);
+      ctx.fillStyle='#ffe899'; ctx.fillText(lbl, e.x*TILE, e.y*TILE-30);
     }
   }
 
-  // Party + selection rings
-  for (const u of activeParty()) {
-    const sel = selectedIds.includes(u.id);
-    if (sel) { ctx.strokeStyle='#7ce08e'; ctx.lineWidth=2; ctx.beginPath(); ctx.ellipse(u.x*TILE, u.y*TILE+9, 14, 7, 0, 0, Math.PI*2); ctx.stroke(); }
-    if (u.wards.length) { ctx.strokeStyle='#7fa6ff'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(u.x*TILE, u.y*TILE, 17, 0, Math.PI*2); ctx.stroke(); }
-    ctx.globalAlpha = u.stealth ? 0.55 : 1;
-    drawUnitSprite(ctx, u.sp, u.x*TILE, u.y*TILE, 1.0, u.color, u.accent, u.facing, !!u.evoId, u.flash>0);
+  // Party + selection rings + wards
+  const ap = activeParty();
+  for (let i=0;i<ap.length;i++) {
+    const u = ap[i], sel = selectedIds.includes(u.id);
+    if (sel) {
+      ctx.strokeStyle='#7ce08e'; ctx.lineWidth=2.2;
+      ctx.beginPath(); ctx.ellipse(u.x*TILE, u.y*TILE+9, 14.5+Math.sin(animT*4)*0.8, 7.2, 0, 0, Math.PI*2); ctx.stroke();
+    }
+    if (u.buffs && u.buffs.length) {
+      ctx.strokeStyle='rgba(255,232,117,0.7)'; ctx.lineWidth=1.6;
+      ctx.beginPath(); ctx.ellipse(u.x*TILE, u.y*TILE+9, 17.5, 9, 0, 0, Math.PI*2); ctx.stroke();
+    }
+    drawWardOrbit(ctx, u.x*TILE, u.y*TILE, u.wards, animT);
+    ctx.globalAlpha = u.stealth ? 0.52 : 1;
+    drawUnitSprite(ctx, u.sp, u.x*TILE, u.y*TILE, 1.0, u.color, u.accent, u.facing, !!u.evoId, u.flash>0, {bob:true, phase:i*0.9, lunge:u.lunge, id:u.id});
     ctx.globalAlpha = 1;
   }
 
-  // VFX
-  for (const pr of projs) { ctx.strokeStyle=pr.col; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(pr.x,pr.y); ctx.lineTo(pr.tx,pr.ty); ctx.stroke(); }
-  for (const rg of rings) { ctx.strokeStyle=rg.col; ctx.globalAlpha=clamp(rg.life*2,0,1); ctx.lineWidth=2; ctx.beginPath(); ctx.arc(rg.x,rg.y,rg.r,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1; }
+  // VFX: trailing projectiles, crescent slashes, rings, impact sparks, floating text
+  for (const pr of projs) {
+    const a = clamp(pr.life / (pr.max||0.24), 0, 1);
+    ctx.save(); ctx.globalAlpha=a; ctx.strokeStyle=pr.col; ctx.lineWidth=4*a+1;
+    ctx.beginPath(); ctx.moveTo(pr.x,pr.y); ctx.lineTo(pr.tx,pr.ty); ctx.stroke();
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(pr.tx,pr.ty,5*a,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+  for (const sl of slashes) {
+    const a = clamp(sl.life / (sl.max||0.18), 0, 1);
+    ctx.save(); ctx.translate(sl.x, sl.y); ctx.rotate(sl.ang); ctx.globalAlpha=a;
+    ctx.strokeStyle=sl.col; ctx.lineWidth=3.5*a+1;
+    ctx.beginPath(); ctx.arc(0,0,sl.r,-1.05,1.05); ctx.stroke();
+    ctx.restore();
+  }
+  for (const rg of rings) { ctx.strokeStyle=rg.col; ctx.globalAlpha=clamp(rg.life*2,0,1); ctx.lineWidth=2.2; ctx.beginPath(); ctx.arc(rg.x,rg.y,rg.r,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1; }
+  for (const p of sparks) { ctx.globalAlpha=clamp(p.life/p.max,0,1); ctx.fillStyle=p.col; ctx.fillRect(p.x-p.sz/2, p.y-p.sz/2, p.sz, p.sz); }
   for (const f of floats) { ctx.globalAlpha=clamp(f.life/f.max,0,1); ctx.font=`bold ${f.sz}px monospace`; ctx.textAlign='center'; ctx.fillStyle='#000'; ctx.fillText(f.txt,f.x+1,f.y+1); ctx.fillStyle=f.col; ctx.fillText(f.txt,f.x,f.y); }
   ctx.globalAlpha=1;
 
@@ -1134,8 +1801,13 @@ function render(now) {
   }
   ctx.restore();
 
-  // Ambient dungeon gloom
-  if (z.dark) { ctx.fillStyle='rgba(10,12,22,0.22)'; ctx.fillRect(0,0,vw,vh); }
+  // Subtle dark vignette for depth
+  const vg = ctx.createRadialGradient(vw/2, vh/2, Math.min(vw,vh)*0.36, vw/2, vh/2, Math.max(vw,vh)*0.78);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, z.dark ? 'rgba(6,8,16,0.46)' : 'rgba(12,10,8,0.28)');
+  ctx.fillStyle = vg; ctx.fillRect(0,0,vw,vh);
+
+  renderMinimap(z);
   requestAnimationFrame(render);
 }
 
@@ -1162,22 +1834,36 @@ function updateTop() {
 
 function renderPartyRail() {
   const el = document.getElementById('party-rail');
+  const cnt = document.getElementById('party-count');
+  if (cnt) cnt.textContent = `${state.party.length}/6`;
   el.innerHTML = state.party.map(u => {
-    const d=derived(u), sel=selectedIds.includes(u.id);
+    const d=derived(u), sel=selectedIds.includes(u.id), hpPct=healthPct(u);
+    const pips=[];
+    if (u.wards && u.wards.some(w=>w.type==='stone_skin')) pips.push('<span class="mini-pip">SS</span>');
+    if (u.wards && u.wards.some(w=>w.type==='aether_veil')) pips.push('<span class="mini-pip">AV</span>');
+    if (u.stealth) pips.push('<span class="mini-pip ok">HIDE</span>');
+    if (u.buffs && u.buffs.length) pips.push('<span class="mini-pip ok">BUFF</span>');
+    if (u.cond) {
+      if (u.cond.poison) pips.push('<span class="mini-pip bad">PSN</span>');
+      if (u.cond.burn) pips.push('<span class="mini-pip bad">BRN</span>');
+      if (u.cond.bleed) pips.push('<span class="mini-pip bad">BLD</span>');
+      if (u.cond.stun) pips.push('<span class="mini-pip bad">STN</span>');
+    }
     return `<div class="pc-card ${sel?'sel':''} ${!u.alive?'dead':''}" data-pid="${u.id}">
-      <canvas data-pcv="${u.id}" width="40" height="40"></canvas>
+      <canvas data-pcv="${u.id}" width="38" height="38"></canvas>
       <div class="pc-info">
-        <div class="pc-name">${u.name}</div>
-        <div class="pc-role">${u.isPC?(u.customName||SPECIES[u.sp].name):`${u.role} · ${u.opinion}`}</div>
+        <div class="pc-top"><div class="pc-name">${escHtml(u.name)}</div><div class="pc-hpnum mono">${u.alive?hpPct+'%':'KO'}</div></div>
+        <div class="pc-role">${escHtml(u.isPC?(u.customName||SPECIES[u.sp].name):`${u.role} · ${u.opinion}`)}</div>
         <div class="bar"><i style="width:${clamp(u.hp/d.maxHp*100,0,100)}%;background:var(--hp)"></i></div>
         <div class="bar"><i style="width:${clamp(u.mp/d.maxMp*100,0,100)}%;background:var(--mp)"></i></div>
         <div class="bar"><i style="width:${clamp(u.st/d.maxSt*100,0,100)}%;background:var(--st)"></i></div>
+        ${pips.length?`<div class="pc-tags mono">${pips.join('')}</div>`:''}
       </div>
     </div>`;
   }).join('');
   el.querySelectorAll('[data-pcv]').forEach(cv => {
     const u=getUnit(cv.dataset.pcv);
-    drawUnitSprite(cv.getContext('2d'), u.sp, 20, 23, 0.92, u.color, u.accent, 1, !!u.evoId, false);
+    drawUnitSprite(cv.getContext('2d'), u.sp, 19, 22, 0.88, u.color, u.accent, 1, !!u.evoId, false, {id:u.id});
   });
   el.querySelectorAll('[data-pid]').forEach(c => c.onclick = (e) => {
     const id=c.dataset.pid;
@@ -1188,31 +1874,39 @@ function renderPartyRail() {
 }
 
 function renderActBar() {
-  const row=document.getElementById('act-row');
+  const top = document.getElementById('cmd-top');
+  const row = document.getElementById('act-row');
   const lead = state.party.find(u=>u.alive && selectedIds.includes(u.id)) || state.party[0];
-  let html = `<button id="ab-pause" class="pause-btn ${paused?'primary':'good'}">${paused?'▶ UNPAUSE':'⏸ PAUSE'}</button>`;
-  html += `<select id="ab-form" title="Party Formation" style="font-size:11px;padding:4px">${['line','wedge','protect','box','spread'].map(f=>`<option value="${f}" ${state.formation===f?'selected':''}>Form: ${f}</option>`).join('')}</select>`;
-  html += `<select id="ab-ai" title="Selected Member AI Script" style="font-size:11px;padding:4px">${['manual','guard','aggro','support'].map(a=>`<option value="${a}" ${lead.ai===a?'selected':''}>AI: ${a}</option>`).join('')}</select>`;
-  html += `<button id="ab-stealth" class="act-btn ${lead.stealth?'active':''}"><strong>Stealth</strong><small>${lead.stealth?'ON':'Hide'}</small></button>`;
-  html += `<button id="ab-app" class="act-btn"><strong>Appraise</strong><small>Wards/Traps</small></button>`;
-  lead.skills.forEach((sk,i)=>{ html += `<button data-sk="${i}" class="act-btn"><strong>[${i+1}] ${sk.name}</strong><small>${sk.cost} ${sk.ct.toUpperCase()} · ${sk.dt}</small></button>`; });
-  html += `<button id="ab-heal" class="act-btn"><strong>[H] Heal</strong><small>Herb/Flask</small></button>`;
-  row.innerHTML = html;
+  top.innerHTML =
+    `<button id="ab-pause" class="pause-btn ${paused?'primary':'good'}">${paused?'▶ UNPAUSE':'⏸ PAUSE'}</button>` +
+    `<select id="ab-form" title="Party Formation" style="font-size:11px;padding:4px">${['line','wedge','protect','box','spread'].map(f=>`<option value="${f}" ${state.formation===f?'selected':''}>Form: ${f}</option>`).join('')}</select>` +
+    `<select id="ab-ai" title="Selected Member AI Script" style="font-size:11px;padding:4px">${['manual','guard','aggro','support'].map(a=>`<option value="${a}" ${lead.ai===a?'selected':''}>AI: ${a}</option>`).join('')}</select>` +
+    `<button id="ab-stealth" class="${lead.stealth?'active':''}" title="Toggle Stealth">Stealth ${lead.stealth?'ON':''}</button>` +
+    `<button id="ab-app" title="Reveal enemy wards &amp; traps">Appraise</button>` +
+    `<button id="ab-heal" title="Use Vitality Flask or Healing Herb (H)">Heal [H]</button>`;
+
+  row.innerHTML = lead.skills.map((sk,i)=>
+    `<button data-sk="${i}" class="act-btn" title="${escHtml(sk.desc+'\n('+formatSkillEffects(sk)+')')}"><strong>[${i+1}] ${escHtml(sk.name)}${sk.custom?' ★':''}</strong><small class="mono">${sk.cost} ${(sk.ct||'mp').toUpperCase()} · ${sk.dt}${sk.aoe?' AoE':''}${sk.strip?' · strip':''}</small></button>`
+  ).join('') || '<span style="font-size:11px;color:var(--muted)">No skills equipped</span>';
+
   document.getElementById('ab-pause').onclick = togglePause;
   document.getElementById('ab-form').onchange = e => { state.formation=e.target.value; toast(`Formation: ${e.target.value}`); };
   document.getElementById('ab-ai').onchange = e => { state.party.filter(u=>selectedIds.includes(u.id)).forEach(u=>u.ai=e.target.value); toast(`AI: ${e.target.value}`); };
-  document.getElementById('ab-stealth').onclick = () => { lead.stealth=!lead.stealth; renderActBar(); };
+  document.getElementById('ab-stealth').onclick = () => { lead.stealth=!lead.stealth; renderActBar(); renderPartyRail(); };
   document.getElementById('ab-app').onclick = () => runAppraise(lead, false);
   row.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>triggerSkillForSelected(+b.dataset.sk));
   document.getElementById('ab-heal').onclick = () => {
-    if (remInv('hp_pot',1)) { healUnit(lead,70,0,0); SFX.heal(); logLine(`${lead.name} drinks Vitality Flask (+70 HP).`,'c-ok'); }
-    else if (remInv('herb',1)) { healUnit(lead,30,0,0); SFX.heal(); logLine(`${lead.name} uses Healing Herb (+30 HP).`,'c-ok'); }
+    if (remInv('hp_pot',1)) { healUnit(lead,70,0,0); SFX.heal(); logLine(`${lead.name} drinks Vitality Flask (+70 HP).`,'c-ok','combat'); }
+    else if (remInv('herb',1)) { healUnit(lead,30,0,0); SFX.heal(); logLine(`${lead.name} uses Healing Herb (+30 HP).`,'c-ok','combat'); }
     else toast('No healing items!');
     renderPartyRail();
   };
 }
 function renderLog() {
-  document.getElementById('roll-log').innerHTML = state.log.slice(0,22).map(l=>`<div class="${l.cls}"><span class="c-dim">[${l.t}]</span> ${l.msg}</div>`).join('');
+  const el = document.getElementById('roll-log');
+  if (!el || !state) return;
+  const list = logFilter==='all' ? state.log : state.log.filter(l => (l.cat||'combat')===logFilter);
+  el.innerHTML = list.slice(0,30).map(l=>`<div class="${l.cls}"><span class="c-dim">[${l.t}]</span> ${escHtml(l.msg)}</div>`).join('') || '<div class="c-dim">No entries in this filter.</div>';
 }
 function togglePause() { if (!gameStarted || activeModal) return; paused=!paused; updateTop(); renderActBar(); }
 
@@ -1229,18 +1923,21 @@ document.getElementById('m-close').onclick = closeModal;
 
 function openSheet() {
   const u = state.party.find(m=>selectedIds.includes(m.id)) || state.party[0], d = derived(u);
+  const trHtml = (u.traits||[]).map(t=>`<div class="card" style="padding:5px 7px"><strong>${escHtml(t.name)}</strong>${t.custom?' <span class="tag">Custom</span>':''}<div style="font-size:10px;color:var(--muted)">${escHtml(t.desc)}</div><div class="mono" style="font-size:9px;color:var(--ok)">${escHtml(formatTraitEffects(t))}</div></div>`).join('') || '<div class="c-dim">None</div>';
+  const skHtml = (u.skills||[]).map(s=>`<div class="card" style="padding:5px 7px"><div class="row"><strong>${escHtml(s.name)} ${['I','II','III','IV','V'][(s.rank||1)-1]}</strong>${s.custom?'<span class="tag">Custom</span>':`<span class="tag mono">${s.cat||'Skill'}</span>`}</div><div class="mono" style="font-size:9px;color:var(--magic)">${escHtml(formatSkillEffects(s))}</div><div style="font-size:10px;color:var(--muted)">${escHtml(s.desc)}</div></div>`).join('');
   const body = `
     <div class="grid g4">${[['Level / XP',`${u.level} (${u.xp}/${xpReq(u.level)})`],['HP / Health',`${u.hp}/${d.maxHp} (${healthPct(u)}%)`],['MP / ST',`${u.mp}/${d.maxMp} · ${u.st}/${d.maxSt}`],['Armor / Pts',`${d.arm} · ${u.statPts||0} pts`]].map(([k,v])=>`<div class="card"><div style="font-size:10px;color:var(--muted)">${k}</div><strong class="mono">${v}</strong></div>`).join('')}</div>
     <div class="grid g2">${[['str','Strength (STR)'],['vit','Vitality (VIT)'],['int','Intelligence (INT)'],['agi','Agility (AGI)'],['dex','Dexterity (DEX)'],['man','Mana (MNA)'],['con','Constitution (CON)']].map(([k,l])=>`<div class="card row"><span><strong>${l}</strong></span><span class="row"><strong class="mono">${d.eff[k]}</strong>${(u.isPC&&u.statPts>0)?`<button data-ap="${k}" class="primary">+1</button>`:''}</span></div>`).join('')}</div>
-    <div class="card"><div><strong>${u.name}</strong> — ${u.isPC?(u.customName||SPECIES[u.sp].name):SPECIES[u.sp].name} (${u.role}) · ${state.difficulty}</div>
-      <div style="color:var(--muted);margin-top:3px">Traits: ${(u.traits||[]).map(t=>t.name).join(', ')||'None'} · Skills: ${u.skills.map(s=>`${s.name} ${['I','II','III','IV','V'][s.rank-1]}`).join(', ')}</div>
-      ${u.quest?`<div style="color:var(--gold);margin-top:3px">Personal Quest: ${u.quest}</div>`:''}</div>`;
+    <div class="card"><div><strong>${escHtml(u.name)}</strong> — ${escHtml(u.isPC?(u.customName||SPECIES[u.sp].name):SPECIES[u.sp].name)} (${escHtml(u.role)}) · ${state.difficulty}</div>
+      ${u.quest?`<div style="color:var(--gold);margin-top:3px">Personal Quest: ${escHtml(u.quest)}</div>`:''}</div>
+    <div style="font-weight:700;color:var(--gold);font-size:11px">TRAITS</div><div class="grid g2">${trHtml}</div>
+    <div style="font-weight:700;color:var(--gold);font-size:11px">SKILLS &amp; ABILITIES</div><div class="grid g2">${skHtml}</div>`;
   openModal(`Character Sheet — ${u.name}`, '', body);
   document.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{u.alloc[b.dataset.ap]=(u.alloc[b.dataset.ap]||0)+1; u.statPts--; SFX.coin(); saveGame(); openSheet(); updateTop();});
 }
 function openPack() {
   const lead = state.party.find(m=>selectedIds.includes(m.id)) || state.party[0];
-  const body = `<div class="row"><strong>Shared Party Pack (${fmtCoin(state.coins)})</strong><span>Equipping onto: <strong>${lead.name}</strong></span></div>
+  const body = `<div class="row"><strong>Shared Party Pack (${fmtCoin(state.coins)})</strong><span>Equipping onto: <strong>${escHtml(lead.name)}</strong></span></div>
     <div class="grid g3">${['weapon','armor','charm'].map(s=>`<div class="card row"><span style="text-transform:capitalize"><strong>${s}:</strong> ${lead.equipped[s]?ITEMS[lead.equipped[s]].name:'Empty'}</span>${lead.equipped[s]?`<button data-un="${s}">Remove</button>`:''}</div>`).join('')}</div>
     <div class="grid g2">${state.inv.map(i=>{const it=ITEMS[i.id]; return `<div class="card row"><div><strong>${it.name} ×${i.qty}</strong><div style="font-size:10px;color:var(--muted)">${it.desc}</div></div><button data-us="${i.id}" class="primary">${it.teach?'Learn':it.slot?'Equip':'Use'}</button></div>`;}).join('')||'Empty pack.'}</div>`;
   openModal('Inventory & Equipment', '', body);
@@ -1254,8 +1951,14 @@ function openPack() {
   });
 }
 function openSpells() {
-  openModal('Layered Spellbook & Counter-Play', '', `<div class="card" style="color:var(--muted)">Classic tactical rule: use <strong>Appraisal</strong> to spot active enemy wards, strip <strong>Aether Veil</strong> with <strong>Veil Breach</strong>, break <strong>Stone Skin</strong> with <strong>Shatter Strike</strong>, then commit high-damage spells or blades!</div>
-    <div class="grid g2">${SKILL_POOL.map(s=>`<div class="card"><div class="row"><strong>${s.name}</strong><span class="tag mono">${s.cat}</span></div><div style="font-size:10px;color:var(--magic)" class="mono">${s.cost} ${s.ct.toUpperCase()} · ${s.dt} · rng ${s.rng}</div><div style="font-size:11px;color:var(--muted)">${s.desc}</div></div>`).join('')}</div>`);
+  const lead = state.party.find(m=>selectedIds.includes(m.id)) || state.party[0];
+  const known = lead.skills.map(s=>`<div class="card"><div class="row"><strong>${escHtml(s.name)} ${['I','II','III','IV','V'][(s.rank||1)-1]}</strong><span class="tag mono">${s.custom?'Custom':(s.cat||'Skill')}</span></div><div style="font-size:10px;color:var(--magic)" class="mono">${escHtml(formatSkillEffects(s))}</div><div style="font-size:11px;color:var(--muted);margin-top:2px">${escHtml(s.desc)}</div></div>`).join('');
+  openModal(`Spellbook & Skills — ${lead.name}`, '',
+    `<div style="font-weight:700;color:var(--gold);font-size:11px">${escHtml(lead.name).toUpperCase()}'S EQUIPPED SKILLS (${lead.skills.length})</div>
+    <div class="grid g2">${known||'<div class="card c-dim">None</div>'}</div>
+    <div class="card" style="color:var(--muted)">Tactical counter-play: use <strong>Appraisal</strong> to spot wards, strip <strong>Aether Veil</strong> with <strong>Veil Breach</strong>, break <strong>Stone Skin</strong> with <strong>Shatter Strike</strong> (or any custom breach skill), then commit spells or blades!</div>
+    <div style="font-weight:700;color:var(--gold);font-size:11px">CORE CODEX REFERENCE</div>
+    <div class="grid g2">${SKILL_POOL.map(s=>`<div class="card"><div class="row"><strong>${s.name}</strong><span class="tag mono">${s.cat}</span></div><div style="font-size:10px;color:var(--magic)" class="mono">${escHtml(formatSkillEffects(s))}</div><div style="font-size:11px;color:var(--muted)">${s.desc}</div></div>`).join('')}</div>`);
 }
 function openJournal(tab='chronicle') {
   const tabs=['chronicle','quests','companions','bestiary'].map(t=>`<button data-jt="${t}" class="${t===tab?'active':''}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('');
@@ -1386,17 +2089,78 @@ function renderCC() {
     body.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(CC.alloc[b.dataset.m]>1){CC.alloc[b.dataset.m]--; renderCC();}});
     body.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(CC.alloc[b.dataset.p]<10&&ccLeft()>0){CC.alloc[b.dataset.p]++; renderCC();}});
   } else if (CC.tab==='traits') {
-    body.innerHTML=`<div class="row"><strong>Unique Traits (${CC.traits.length}/2)</strong></div>
+    const chips = CC.traits.map((t,i)=>`<span class="chip">${escHtml(t.name)}${t.custom?' ★':''} <button data-tr-rm="${i}" title="Remove">×</button></span>`).join('') || '<span class="c-dim" style="font-size:11px">None selected</span>';
+    body.innerHTML=`<div class="row"><strong>Unique Traits (${CC.traits.length}/2)</strong><div class="row" style="gap:4px">${chips}</div></div>
       <div class="grid g2">${TRAIT_POOL.map(t=>`<button data-tr="${t.id}" class="card ${CC.traits.some(x=>x.id===t.id)?'sel':''}" style="text-align:left"><strong>${t.name}</strong><div style="font-size:10px;color:var(--muted)">${t.desc}</div></button>`).join('')}</div>
-      <div class="card grid g3"><input id="tc-n" placeholder="Custom trait name"/><input id="tc-d" placeholder="Description"/><button id="tc-a" class="primary">Add Trait</button></div>`;
+      <div class="card grid" style="gap:6px">
+        <strong style="color:var(--gold);font-size:11px">CREATE CUSTOM TRAIT (Description Parsed Automatically)</strong>
+        <div class="grid g2">
+          <input id="tc-n" placeholder="Custom trait name (e.g. Ironbark Hide)"/>
+          <button id="tc-a" class="primary" ${CC.traits.length>=2?'disabled':''}>Add Custom Trait</button>
+        </div>
+        <textarea id="tc-d" rows="2" placeholder="Describe effects — e.g. '+4 STR, +2 armor, fire resist, lucky adventurer, regenerates HP'"></textarea>
+        <div id="tc-prev" class="preview-box mono">Type a name &amp; description to preview parsed trait effects…</div>
+      </div>`;
+    body.querySelectorAll('[data-tr-rm]').forEach(b=>b.onclick=()=>{CC.traits.splice(+b.dataset.trRm,1); renderCC();});
     body.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{const id=b.dataset.tr, i=CC.traits.findIndex(x=>x.id===id); if(i>=0)CC.traits.splice(i,1); else if(CC.traits.length<2)CC.traits.push({...TRAIT_POOL.find(x=>x.id===id)}); renderCC();});
-    document.getElementById('tc-a').onclick=()=>{if(CC.traits.length>=2)return; const n=document.getElementById('tc-n').value.trim(); if(!n)return; CC.traits.push({id:'ct_'+Date.now(),name:n,desc:document.getElementById('tc-d').value.trim()||'Custom trait',bonus:{int:3}}); renderCC();};
+    const updTrPrev = () => {
+      const n=document.getElementById('tc-n').value.trim(), d=document.getElementById('tc-d').value.trim();
+      const p=document.getElementById('tc-prev');
+      p.textContent = (n||d) ? 'Parsed → ' + formatTraitEffects(parseTraitFromDescription(n||'Trait', d)) : 'Type a name & description to preview parsed trait effects…';
+    };
+    document.getElementById('tc-n').oninput = updTrPrev;
+    document.getElementById('tc-d').oninput = updTrPrev;
+    document.getElementById('tc-a').onclick=()=>{
+      if(CC.traits.length>=2){toast('Max 2 traits selected'); return;}
+      const n=document.getElementById('tc-n').value.trim(); if(!n){toast('Enter a trait name'); return;}
+      const d=document.getElementById('tc-d').value.trim();
+      CC.traits.push(parseTraitFromDescription(n, d));
+      toast(`Added trait: ${n}`); renderCC();
+    };
   } else {
-    body.innerHTML=`<div class="row"><strong>Starting Skills (${CC.skills.length}/4)</strong></div>
+    const chips = CC.skills.map((s,i)=>`<span class="chip" title="${escHtml(formatSkillEffects(s))}">${escHtml(s.name)}${s.custom?' ★':''} <button data-sk-rm="${i}" title="Remove">×</button></span>`).join('') || '<span class="c-dim" style="font-size:11px">None selected</span>';
+    body.innerHTML=`<div class="row"><strong>Starting Skills (${CC.skills.length}/4)</strong><div class="row" style="gap:4px">${chips}</div></div>
       <div class="grid g3">${SKILL_POOL.map(s=>`<button data-sk="${s.id}" class="card ${CC.skills.some(x=>x.id===s.id)?'sel':''}" style="text-align:left"><strong>${s.name}</strong><div style="font-size:10px;color:var(--magic)" class="mono">${s.cat} · ${s.cost} ${s.ct.toUpperCase()}</div><div style="font-size:10px;color:var(--muted)">${s.desc}</div></button>`).join('')}</div>
-      <div class="card grid g3"><input id="sc-n" placeholder="Custom skill name"/><select id="sc-t">${['slash','blunt','fire','ice','acid','magic','breach','heal','ward_phys','ward_mag','craft','forage','social','appraise'].map(x=>`<option>${x}</option>`).join('')}</select><button id="sc-a" class="primary">Add Skill</button></div>`;
-    body.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const id=b.dataset.sk, i=CC.skills.findIndex(x=>x.id===id); if(i>=0)CC.skills.splice(i,1); else if(CC.skills.length<4)CC.skills.push({...SKILL_POOL.find(x=>x.id===id)}); renderCC();});
-    document.getElementById('sc-a').onclick=()=>{if(CC.skills.length>=4)return; const n=document.getElementById('sc-n').value.trim(); if(!n)return; const dt=document.getElementById('sc-t').value; CC.skills.push({id:'cs_'+Date.now(),name:n,dt,ct:'mp',cost:7,dice:[2,6],rng:dt==='heal'||dt==='craft'||dt==='forage'||dt==='social'||dt==='appraise'?0:6,stat:'int',desc:`Custom ${dt} skill.`}); renderCC();};
+      <div class="card grid" style="gap:6px">
+        <strong style="color:var(--gold);font-size:11px">CREATE CUSTOM SKILL (Description Drives Real Mechanics!)</strong>
+        <div class="grid g3">
+          <input id="sc-n" placeholder="Skill name (e.g. Ember Wave)"/>
+          <select id="sc-t"><option value="auto">Type: Auto from desc</option>${SKILL_DT_LIST.map(x=>`<option value="${x}">${x}</option>`).join('')}</select>
+          <button id="sc-a" class="primary" ${CC.skills.length>=4?'disabled':''}>Add Custom Skill</button>
+        </div>
+        <textarea id="sc-d" rows="2" placeholder="Describe what it does! e.g. 'Blasts nearby enemies in an AoE fire wave that burns them and strips Aether Veil (3d6)' or 'Vampiric slash that drains 40% HP and causes bleed'"></textarea>
+        <div class="grid g4">
+          <select id="sc-ct" title="Resource cost type"><option value="auto">Cost: Auto</option><option value="mp">Cost: MP</option><option value="st">Cost: ST</option></select>
+          <input id="sc-cost" type="number" min="1" max="45" placeholder="Cost (auto)"/>
+          <select id="sc-stat" title="Scaling attribute"><option value="auto">Stat: Auto</option><option value="str">STR</option><option value="vit">VIT</option><option value="int">INT</option><option value="agi">AGI</option><option value="dex">DEX</option><option value="man">MNA</option><option value="con">CON</option></select>
+          <input id="sc-rng" type="number" min="0" max="12" step="0.5" placeholder="Range (auto)"/>
+        </div>
+        <div id="sc-prev" class="preview-box mono">Enter a name &amp; description to preview parsed combat/utility effects…</div>
+      </div>`;
+    body.querySelectorAll('[data-sk-rm]').forEach(b=>b.onclick=()=>{CC.skills.splice(+b.dataset.skRm,1); renderCC();});
+    body.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const id=b.dataset.sk, i=CC.skills.findIndex(x=>x.id===id); if(i>=0)CC.skills.splice(i,1); else if(CC.skills.length<4)CC.skills.push({...SKILL_POOL.find(x=>x.id===id),rank:1,uses:0}); renderCC();});
+    const getSkDraft = () => parseSkillFromDescription(
+      document.getElementById('sc-n').value.trim(),
+      document.getElementById('sc-t').value,
+      document.getElementById('sc-d').value.trim(),
+      { ct:document.getElementById('sc-ct').value, cost:document.getElementById('sc-cost').value, stat:document.getElementById('sc-stat').value, rng:document.getElementById('sc-rng').value }
+    );
+    const updSkPrev = () => {
+      const n=document.getElementById('sc-n').value.trim(), d=document.getElementById('sc-d').value.trim();
+      const p=document.getElementById('sc-prev');
+      p.textContent = (n||d) ? 'Parsed → ' + formatSkillEffects(getSkDraft()) : 'Enter a name & description to preview parsed combat/utility effects…';
+    };
+    ['sc-n','sc-t','sc-d','sc-ct','sc-cost','sc-stat','sc-rng'].forEach(id=>{
+      const el=document.getElementById(id);
+      if (el) { el.oninput = updSkPrev; el.onchange = updSkPrev; }
+    });
+    document.getElementById('sc-a').onclick=()=>{
+      if(CC.skills.length>=4){toast('Max 4 skills selected'); return;}
+      const n=document.getElementById('sc-n').value.trim(); if(!n){toast('Enter a skill name'); return;}
+      const sk = getSkDraft(); sk.rank = 1; sk.uses = 0;
+      CC.skills.push(sk);
+      toast(`Added skill: ${sk.name}`); renderCC();
+    };
   }
   renderCCFoot();
 }
@@ -1442,6 +2206,63 @@ document.getElementById('btn-evo').onclick=openEvo;
 document.getElementById('btn-sfx').onclick=()=>{sfxOn=!sfxOn; document.getElementById('btn-sfx').textContent=sfxOn?'SFX':'OFF';};
 document.getElementById('btn-settings').onclick=openSettings;
 
+function syncFsButton() {
+  const active = !!document.fullscreenElement || isTheater;
+  const b = document.getElementById('btn-fs');
+  if (b) b.textContent = active ? '⊠ Exit' : '⛶ Full';
+  setTimeout(resize, 60);
+}
+function toggleFullscreen() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(()=>{});
+    isTheater = false;
+    document.body.classList.remove('theater');
+    syncFsButton();
+    return;
+  }
+  if (isTheater) {
+    isTheater = false;
+    document.body.classList.remove('theater');
+    syncFsButton();
+    return;
+  }
+  const el = document.documentElement;
+  if (el.requestFullscreen) {
+    el.requestFullscreen().then(() => {
+      document.body.classList.add('theater');
+      isTheater = false;
+      syncFsButton();
+    }).catch(() => {
+      isTheater = true;
+      document.body.classList.add('theater');
+      syncFsButton();
+      toast('Theater mode enabled');
+    });
+  } else {
+    isTheater = true;
+    document.body.classList.add('theater');
+    syncFsButton();
+    toast('Theater mode enabled');
+  }
+}
+document.getElementById('btn-fs').onclick = toggleFullscreen;
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && !isTheater) document.body.classList.remove('theater');
+  syncFsButton();
+});
+
+document.querySelectorAll('[data-lf]').forEach(b => b.onclick = () => {
+  logFilter = b.dataset.lf;
+  document.querySelectorAll('[data-lf]').forEach(x => x.classList.toggle('active', x.dataset.lf===logFilter));
+  renderLog();
+});
+document.getElementById('btn-log-toggle').onclick = () => {
+  logCollapsed = !logCollapsed;
+  document.getElementById('bottombar').classList.toggle('log-collapsed', logCollapsed);
+  document.getElementById('btn-log-toggle').textContent = logCollapsed ? 'Show' : 'Hide';
+  setTimeout(resize, 40);
+};
+
 function canvasToWorld(clientX, clientY) {
   const r=cv.getBoundingClientRect(), z=getZone();
   const ox=clamp(camX,0,Math.max(0,z.w*TILE-r.width)), oy=clamp(camY,0,Math.max(0,z.h*TILE-r.height));
@@ -1467,9 +2288,9 @@ cv.addEventListener('pointermove', e=>{
   if (en) {
     hc.classList.remove('hidden');
     hc.innerHTML = en.appraised||en.tier==='Boss'
-      ? `<strong>${en.name}</strong><div class="mono">HP ${en.hp}/${en.maxHp} · ARM ${en.armor}</div><div>Wards: ${en.wards.map(x=>x.type.replace('_',' ')).join(', ')||'None'}</div>`
+      ? `<strong>${escHtml(en.name)}</strong><div class="mono">HP ${en.hp}/${en.maxHp} · ARM ${en.armor}</div><div>Wards: ${en.wards.map(x=>x.type.replace('_',' ')).join(', ')||'None'}</div>`
       : `<strong>Unknown ${SPECIES[en.sp].name}</strong><div>Click to attack · Appraise for wards</div>`;
-  } else if (np) { hc.classList.remove('hidden'); hc.innerHTML=`<strong>${np.name}</strong><div>${np.role} · Click to interact</div>`; }
+  } else if (np) { hc.classList.remove('hidden'); hc.innerHTML=`<strong>${escHtml(np.name)}</strong><div>${escHtml(np.role)} · Click to interact</div>`; }
   else hc.classList.add('hidden');
 });
 cv.addEventListener('pointerup', e=>{
@@ -1492,8 +2313,8 @@ cv.addEventListener('pointerup', e=>{
     const u=state.party.find(m=>selectedIds.includes(m.id))||state.party[0];
     const chk=rollCheck(u,derived(u).eff.dex,tr.dc,'physical',hasTrait(u,'genius_craftsman')?2:0);
     tr.disarmed=true;
-    if (chk.ok) { state.coins+=40; SFX.coin(); toast('Trap disarmed! +40 CP'); logLine(`${u.name} disarmed ${tr.kind} (+40 CP).`,'c-ok'); }
-    else { u.hp=Math.max(1,u.hp-tr.dmg); SFX.hit(); toast('Trap sprung!'); logLine(`${u.name} botched ${tr.kind} (-${tr.dmg} HP).`,'c-bad'); }
+    if (chk.ok) { state.coins+=40; SFX.coin(); toast('Trap disarmed! +40 CP'); logLine(`${u.name} disarmed ${tr.kind} (+40 CP).`,'c-ok','story'); }
+    else { u.hp=Math.max(1,u.hp-tr.dmg); SFX.hit(); toast('Trap sprung!'); logLine(`${u.name} botched ${tr.kind} (-${tr.dmg} HP).`,'c-bad','combat'); }
     renderPartyRail(); return;
   }
   const ch=z.chests.find(x=>!x.opened&&Math.hypot(x.x-w.x,x.y-w.y)<0.75);
@@ -1504,15 +2325,18 @@ cv.addEventListener('pointerup', e=>{
       if (!chk.ok) { toast(`Locked! (${chk.raw}→${chk.total} ≤ DC ${chk.dc})`); return; }
     }
     ch.opened=true; state.coins+=ch.coins; ch.items.forEach(i=>addInv(i,1)); SFX.coin();
-    toast(`Opened chest! +${ch.coins} CP`); logLine(`Looted chest: +${ch.coins} CP, ${ch.items.map(i=>ITEMS[i].name).join(', ')}.`,'c-ok');
+    toast(`Opened chest! +${ch.coins} CP`); logLine(`Looted chest: +${ch.coins} CP, ${ch.items.map(i=>ITEMS[i].name).join(', ')}.`,'c-ok','story');
     return;
   }
   issueMoveOrder(w.x, w.y);
 });
 
 window.addEventListener('keydown', e=>{
+  const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+  if (tag==='input' || tag==='textarea' || tag==='select') return;
   if (!gameStarted) return;
   if (e.code==='Escape') { closeModal(); return; }
+  if (e.code==='KeyF') { e.preventDefault(); toggleFullscreen(); return; }
   if (activeModal) return;
   if (e.code==='Space') { e.preventDefault(); togglePause(); }
   else if (e.code==='KeyA') { selectedIds=activeParty().map(u=>u.id); renderPartyRail(); renderActBar(); }
